@@ -50,7 +50,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'Electrical & Power',
     short: 'Power systems engineered, installed and tested.',
     icon: 'bolt',
-    accent: '#236a4f',
+    accent: '#f28b4b',
     services: [
       {
         name: 'Electrical Installation & Wiring',
@@ -79,7 +79,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'Plumbing & Drainage',
     short: 'Reliable water, waste and sanitary systems.',
     icon: 'droplet',
-    accent: '#4f8867',
+    accent: '#2c9fd4',
     services: [
       {
         name: 'Water Supply Installation',
@@ -108,7 +108,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'Air Conditioning & Ventilation',
     short: 'Cooling, extraction and balanced airflow.',
     icon: 'wind',
-    accent: '#7d9a89',
+    accent: '#28b7ac',
     services: [
       {
         name: 'Air Conditioning',
@@ -127,7 +127,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'Smart Home & Automation',
     short: 'Connected comfort, access and protection.',
     icon: 'house',
-    accent: '#3d7b5b',
+    accent: '#8caf35',
     services: [
       {
         name: 'Home Automation',
@@ -161,7 +161,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'Security & Access',
     short: 'Visibility and controlled entry, on site or remote.',
     icon: 'shield',
-    accent: '#717776',
+    accent: '#6b77d8',
     services: [
       {
         name: 'CCTV Cameras',
@@ -180,7 +180,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'Specialist Equipment Installation',
     short: 'Complex equipment taken from crate to commissioned.',
     icon: 'wrench',
-    accent: '#0f5b45',
+    accent: '#df6e65',
     services: [
       {
         name: 'Imported & Specialist Equipment',
@@ -199,7 +199,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'Ceilings, Finishes & Fit-Out',
     short: 'Coordinated interiors, finishes and making good.',
     icon: 'layers',
-    accent: '#8b918f',
+    accent: '#aa7b45',
     services: [
       {
         name: 'Gypsum Ceilings & Partitions',
@@ -223,7 +223,7 @@ export const serviceCategories: ServiceCategory[] = [
     name: 'Documentation & Support',
     short: 'Drawings, maintenance and qualified manpower.',
     icon: 'file',
-    accent: '#59615e',
+    accent: '#64748b',
     services: [
       {
         name: 'Shop Drawings & Submittals',

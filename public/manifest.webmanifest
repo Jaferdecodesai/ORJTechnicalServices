@@ -4,8 +4,8 @@
   "description": "Licensed technical services across Dubai and the UAE.",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#f0f2f1",
-  "background_color": "#f0f2f1",
+  "theme_color": "#f5faf7",
+  "background_color": "#f5faf7",
   "icons": [
     {
       "src": "/brand/emblem.png",

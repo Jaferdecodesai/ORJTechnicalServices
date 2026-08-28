@@ -28,26 +28,26 @@ function CoreAssembly() {
       <Float speed={1.1} rotationIntensity={0.18} floatIntensity={0.3}>
         <mesh rotation={[0.38, 0.2, 0.08]}>
           <torusGeometry args={[1.62, 0.08, 20, 110]} />
-          <meshStandardMaterial color="#0f5b45" metalness={0.45} roughness={0.25} />
+          <meshStandardMaterial color="#135b42" metalness={0.45} roughness={0.25} />
         </mesh>
         <mesh rotation={[0.7, 0.2, 0.95]}>
           <torusGeometry args={[1.2, 0.045, 16, 96]} />
-          <meshStandardMaterial color="#717776" emissive="#717776" emissiveIntensity={0.18} />
+          <meshStandardMaterial color="#26b7ad" emissive="#26b7ad" emissiveIntensity={0.24} />
         </mesh>
         <mesh rotation={[0.1, 1.1, 0.4]}>
           <torusGeometry args={[0.82, 0.035, 16, 80]} />
-          <meshStandardMaterial color="#4f8867" emissive="#4f8867" emissiveIntensity={0.2} />
+          <meshStandardMaterial color="#f28b4b" emissive="#f28b4b" emissiveIntensity={0.22} />
         </mesh>
         <mesh>
           <icosahedronGeometry args={[0.5, 2]} />
           <meshPhysicalMaterial
-            color="#e4e9e6"
+            color="#e5f9ef"
             transmission={0.5}
             thickness={1.2}
             roughness={0.12}
             metalness={0.18}
           />
-          <Edges color="#0e4d3b" threshold={12} />
+          <Edges color="#0f5f43" threshold={12} />
         </mesh>
         {[
           [1.65, 0, 0],
@@ -57,17 +57,17 @@ function CoreAssembly() {
           <mesh key={index} position={position as [number, number, number]}>
             <sphereGeometry args={[0.11, 20, 20]} />
             <meshStandardMaterial
-              color={index === 2 ? '#717776' : '#4f8867'}
-              emissive={index === 2 ? '#717776' : '#4f8867'}
-              emissiveIntensity={0.58}
+              color={index === 2 ? '#f28b4b' : '#27b7ad'}
+              emissive={index === 2 ? '#f28b4b' : '#27b7ad'}
+              emissiveIntensity={0.75}
             />
           </mesh>
         ))}
       </Float>
-      <Line points={linePoints} color="#3d7b5b" lineWidth={1} transparent opacity={0.34} />
+      <Line points={linePoints} color="#1f8a68" lineWidth={1} transparent opacity={0.34} />
       <Line
         points={linePoints.map(([x, y, z]) => [-x * 0.82, y * 0.72, z - 0.7])}
-        color="#717776"
+        color="#f28b4b"
         lineWidth={0.8}
         transparent
         opacity={0.24}
@@ -81,10 +81,10 @@ function SceneContent() {
     <>
       <ambientLight intensity={1.2} />
       <directionalLight position={[4, 6, 5]} intensity={2.4} color="#ffffff" />
-      <pointLight position={[-4, -2, 3]} intensity={18} color="#4f8867" distance={9} />
-      <pointLight position={[4, 2, 2]} intensity={12} color="#a7aeaa" distance={8} />
+      <pointLight position={[-4, -2, 3]} intensity={18} color="#29b6a9" distance={9} />
+      <pointLight position={[4, 2, 2]} intensity={12} color="#f28b4b" distance={8} />
       <CoreAssembly />
-      <Sparkles count={120} scale={[8, 5, 4]} size={1.2} speed={0.18} color="#3d6f55" opacity={0.34} />
+      <Sparkles count={120} scale={[8, 5, 4]} size={1.2} speed={0.18} color="#176447" opacity={0.38} />
     </>
   );
 }

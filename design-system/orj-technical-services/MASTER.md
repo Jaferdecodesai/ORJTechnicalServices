@@ -19,29 +19,35 @@
 
 | Role | Hex | CSS Variable |
 |------|-----|--------------|
-| Primary | `#1C1917` | `--color-primary` |
+| Primary | `#0F5B45` | `--green-800` |
 | On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#44403C` | `--color-secondary` |
-| Accent/CTA | `#A16207` | `--color-accent` |
-| Background | `#FAFAF9` | `--color-background` |
-| Foreground | `#0C0A09` | `--color-foreground` |
-| Muted | `#E8ECF0` | `--color-muted` |
-| Border | `#D6D3D1` | `--color-border` |
-| Destructive | `#DC2626` | `--color-destructive` |
-| Ring | `#1C1917` | `--color-ring` |
+| Deep Green | `#0B362A` | `--green-950` |
+| Mid Green | `#4F8867` | `--green-500` |
+| Graphite | `#333938` | `--graphite-900` |
+| Silver Grey | `#8B918F` | `--graphite-500` |
+| Background | `#F0F2F1` | `--background` |
+| Paper | `#FAFBFA` | `--paper` |
+| Muted Surface | `#E9ECEA` | `--surface-muted` |
+| Foreground | `#252B29` | `--ink` |
+| Secondary Text | `#626B67` | `--ink-soft` |
+| Pale Sage Accent | `#D5E1DB` | `--signal` |
+| Border | `#D7DBD9` | `--line` |
+| Strong Border | `#BEC5C1` | `--line-strong` |
+| Destructive | `#A13A32` | `--color-destructive` |
+| Focus Ring | `#236A4F` | `--green-700` |
 
-**Color Notes:** Premium black + gold accent [Accent adjusted from #CA8A04 for WCAG 3:1]
+**Color Notes:** The palette is derived from the ORJ emblem: forest green for trust and technical capability, graphite and silver for the mark's industrial geometry, and cool grey-white surfaces for a modern light theme. Fluorescent yellow, cyan, orange, purple and blue accents are excluded. WhatsApp and error colors remain functional exceptions.
 
 ### Typography
 
-- **Heading Font:** Cormorant
-- **Body Font:** Montserrat
-- **Mood:** luxury, high-end, fashion, elegant, refined, premium
-- **Google Fonts:** [Cormorant + Montserrat](https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap)
+- **Heading Font:** Space Grotesk
+- **Body Font:** Manrope
+- **Mood:** precise, technical, modern, calm, premium
+- **Google Fonts:** [Space Grotesk + Manrope](https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap)
 
 **CSS Import:**
 ```css
-@import url('https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 ```
 
 ### Spacing Variables
@@ -76,7 +82,7 @@
 ```css
 /* Primary Button */
 .btn-primary {
-  background: #A16207;
+  background: #0F5B45;
   color: white;
   padding: 12px 24px;
   border-radius: 8px;
@@ -93,8 +99,8 @@
 /* Secondary Button */
 .btn-secondary {
   background: transparent;
-  color: #1C1917;
-  border: 2px solid #1C1917;
+  color: #0F5B45;
+  border: 1px solid #BEC5C1;
   padding: 12px 24px;
   border-radius: 8px;
   font-weight: 600;
@@ -107,8 +113,9 @@
 
 ```css
 .card {
-  background: #FAFAF9;
-  border-radius: 12px;
+  background: #FAFBFA;
+  border: 1px solid #D7DBD9;
+  border-radius: 8px;
   padding: 24px;
   box-shadow: var(--shadow-md);
   transition: all 200ms ease;
@@ -126,16 +133,17 @@
 ```css
 .input {
   padding: 12px 16px;
-  border: 1px solid #E2E8F0;
-  border-radius: 8px;
+  border: 1px solid #BEC5C1;
+  border-radius: 6px;
+  background: #F5F6F5;
   font-size: 16px;
   transition: border-color 200ms ease;
 }
 
 .input:focus {
-  border-color: #1C1917;
+  border-color: #4F8867;
   outline: none;
-  box-shadow: 0 0 0 3px #1C191720;
+  box-shadow: 0 0 0 3px rgba(79, 136, 103, 0.14);
 }
 ```
 
@@ -148,8 +156,8 @@
 }
 
 .modal {
-  background: white;
-  border-radius: 16px;
+  background: #FAFBFA;
+  border-radius: 8px;
   padding: 32px;
   box-shadow: var(--shadow-xl);
   max-width: 500px;

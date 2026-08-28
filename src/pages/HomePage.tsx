@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   Star,
 } from 'lucide-react';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { company, projects, serviceCategories } from '../data';
 import { ContactStrip } from '../components/ContactStrip';
@@ -43,10 +43,36 @@ const values = [
 
 export function HomePage() {
   const featuredProject = projects[0];
+  const heroRef = useRef<HTMLElement>(null);
+  const heroDockRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const dock = heroDockRef.current;
+    if (!hero || !dock) return;
+
+    const heroObserver = new IntersectionObserver(
+      ([entry]) => document.body.classList.toggle('home-hero-in-view', entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    const dockObserver = new IntersectionObserver(
+      ([entry]) => document.body.classList.toggle('hero-dock-in-view', entry.isIntersecting),
+      { threshold: 0.08 },
+    );
+
+    heroObserver.observe(hero);
+    dockObserver.observe(dock);
+    return () => {
+      heroObserver.disconnect();
+      dockObserver.disconnect();
+      document.body.classList.remove('home-hero-in-view');
+      document.body.classList.remove('hero-dock-in-view');
+    };
+  }, []);
 
   return (
     <>
-      <section className="home-hero">
+      <section className="home-hero" ref={heroRef}>
         <div className="home-hero__image" aria-hidden="true" />
         <div className="home-hero__wash" aria-hidden="true" />
         <div className="home-hero__grid" aria-hidden="true" />
@@ -60,14 +86,17 @@ export function HomePage() {
             <p className="hero-lead">
               Electrical, plumbing, air conditioning, automation, security, fit-out and specialist equipment installation across Dubai and the UAE since 2014.
             </p>
-            <div className="hero-actions">
-              <Link className="button button--primary" to="/contact">Get a free quote <ArrowUpRight size={18} /></Link>
-              <a className="button button--glass" href={`tel:${company.primaryPhoneHref}`}><Phone size={18} />Call {company.primaryPhone}</a>
-            </div>
-            <div className="hero-proof" aria-label="Company assurances">
-              <span><ShieldCheck size={17} />Licensed & insured</span>
-              <span><BadgeCheck size={17} />Certified engineers</span>
-              <span><Clock3 size={17} />24/7 emergency support</span>
+            <div className="hero-mobile-dock" ref={heroDockRef}>
+              <div className="hero-actions">
+                <Link className="button button--primary" to="/contact">Get a free quote <ArrowUpRight size={18} /></Link>
+                <a className="button button--glass" href={`tel:${company.primaryPhoneHref}`}><Phone size={18} />Call {company.primaryPhone}</a>
+              </div>
+              <div className="hero-proof" aria-label="Company assurances">
+                <span><ShieldCheck size={17} />Licensed & insured</span>
+                <span><BadgeCheck size={17} />Certified engineers</span>
+                <span><Clock3 size={17} />24/7 emergency support</span>
+                <span className="hero-proof__license"><ShieldCheck size={17} />Licence {company.license}</span>
+              </div>
             </div>
           </div>
           <div className="hero-readout" aria-label="ORJ company metrics">

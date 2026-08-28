@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Edges, Float, Line, Sparkles } from '@react-three/drei';
 import type { Group } from 'three';
@@ -100,6 +100,15 @@ function canUseWebGL() {
 
 export function EngineeringScene() {
   const [supported] = useState(canUseWebGL);
+  const [isPhone, setIsPhone] = useState(() => window.matchMedia('(max-width: 640px)').matches);
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 640px)');
+    const updateViewport = () => setIsPhone(media.matches);
+
+    media.addEventListener('change', updateViewport);
+    return () => media.removeEventListener('change', updateViewport);
+  }, []);
 
   if (!supported) {
     return (
@@ -114,7 +123,7 @@ export function EngineeringScene() {
       <Suspense fallback={<div className="scene-loader">Loading engineering view</div>}>
         <Canvas
           camera={{ position: [0, 0, 6.4], fov: 42 }}
-          dpr={[1, 1.5]}
+          dpr={isPhone ? 1 : [1, 1.5]}
           gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
           performance={{ min: 0.55 }}
         >

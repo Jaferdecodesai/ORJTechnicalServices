@@ -1,0 +1,94 @@
+import { Award, CheckCircle2, Clock3, Crosshair, Eye, Handshake, ShieldCheck, Users } from 'lucide-react';
+import { company } from '../data';
+import { ContactStrip } from '../components/ContactStrip';
+import { PageHero, Reveal, SectionHeader } from '../components/Primitives';
+
+const values = [
+  {
+    icon: Crosshair,
+    title: 'Precision',
+    body: 'Every project is executed with accuracy. We follow industry standards on every job.',
+  },
+  {
+    icon: Eye,
+    title: 'Transparency',
+    body: 'Clear communication from quote to completion. No hidden costs or surprises.',
+  },
+  {
+    icon: Handshake,
+    title: 'Client first',
+    body: "Your satisfaction is our measure of success. We don't close a job until you are happy.",
+  },
+];
+
+export function AboutPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="About us"
+        title="Our company"
+        body="A Dubai-based team delivering technical services with professionalism, technical clarity and care."
+        meta={`${company.established} established · Licensed in Dubai · HVAC · MEP · Electromechanical`}
+      />
+      <section className="section about-story">
+        <div className="shell about-story__inner">
+          <Reveal className="about-story__copy">
+            <SectionHeader eyebrow="Our story" title="Who is ORJ Technical Services?" />
+            <p>ORJ Technical Services L.L.C. is a Dubai-based company specialising in air conditioning, ventilation, interior fit-outs and technical maintenance.</p>
+            <p>Founded with a commitment to quality and reliability, ORJ has grown into a trusted name for businesses and residents across the UAE. Certified engineers and skilled technicians bring decades of combined experience to every project.</p>
+            <p>We work with developers, facility managers, contractors and private clients, delivering tailored solutions that meet each client's requirements and budget.</p>
+          </Reveal>
+          <Reveal className="about-story__identity" delay={0.08}>
+            <div className="about-story__rings" aria-hidden="true" />
+            <img src="/brand/emblem.png" alt="ORJ emblem" />
+            <span lang="ar" dir="rtl">{company.arabicName}</span>
+            <strong>ORJ Technical Services L.L.C</strong>
+            <small>Dubai · UAE · Est. 2014</small>
+          </Reveal>
+        </div>
+        <div className="shell about-stats">
+          <div><Award size={20} /><strong>2014</strong><span>Serving Dubai since</span></div>
+          <div><CheckCircle2 size={20} /><strong>15+</strong><span>Projects</span></div>
+          <div><Users size={20} /><strong>18+</strong><span>Clients</span></div>
+          <div><Clock3 size={20} /><strong>24/7</strong><span>Support</span></div>
+        </div>
+      </section>
+      <section className="section values-story grid-surface">
+        <div className="shell">
+          <Reveal>
+            <SectionHeader
+              eyebrow="Our values"
+              title="What drives us."
+              body="A technical service is only complete when the work is correct, the communication is clear and the client understands what happens next."
+              align="center"
+            />
+          </Reveal>
+          <div className="values-story__grid">
+            {values.map((value, index) => (
+              <Reveal key={value.title} className="values-story__item" delay={index * 0.06}>
+                <span>0{index + 1}</span>
+                <value.icon size={26} strokeWidth={1.7} />
+                <h3>{value.title}</h3>
+                <p>{value.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="credentials-band">
+        <div className="shell credentials-band__inner">
+          <Reveal>
+            <p className="eyebrow eyebrow--light"><span />Operating standard</p>
+            <h2>Licensed, insured and accountable.</h2>
+          </Reveal>
+          <div className="credentials-list">
+            <Reveal><ShieldCheck size={22} /><div><strong>Dubai trade licence</strong><span>No. {company.license}</span></div></Reveal>
+            <Reveal delay={0.05}><Award size={22} /><div><strong>Certified engineers</strong><span>HVAC and technical services</span></div></Reveal>
+            <Reveal delay={0.1}><Clock3 size={22} /><div><strong>24/7 support</strong><span>Response target under one hour</span></div></Reveal>
+          </div>
+        </div>
+      </section>
+      <ContactStrip />
+    </>
+  );
+}

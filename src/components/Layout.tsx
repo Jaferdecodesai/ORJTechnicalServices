@@ -48,6 +48,15 @@ export function Layout({ children }: { children: ReactNode }) {
     return () => document.body.classList.remove('menu-open');
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
+
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
@@ -85,6 +94,7 @@ export function Layout({ children }: { children: ReactNode }) {
               onClick={() => setMenuOpen((value) => !value)}
               aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
               aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
             >
               {menuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
@@ -94,6 +104,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-navigation"
             className="mobile-nav"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}

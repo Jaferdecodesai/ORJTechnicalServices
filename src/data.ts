@@ -35,7 +35,7 @@ export const company = {
   primaryPhoneHref: '+971505740814',
   secondaryPhone: '+971 50 768 2711',
   secondaryPhoneHref: '+971507682711',
-  email: 'info@orjtechnicalservices.com',
+  email: 'info@orjtech.com',
   address: 'Twin Tower, 12th Floor, Office No. 43, Deira, Dubai, UAE',
   license: '1551741',
   established: '2014',

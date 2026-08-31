@@ -24,7 +24,7 @@ export function buildLeadMailto(payload: LeadPayload) {
     'Message:',
     payload.message || 'N/A',
   ].join('\n');
-  return `mailto:info@orjtechnicalservices.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:info@orjtech.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export async function submitLead(payload: LeadPayload): Promise<LeadResponse> {

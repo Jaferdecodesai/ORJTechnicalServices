@@ -12,7 +12,7 @@ const dataDirectory = join(root, 'data');
 const envPath = join(root, '.env');
 if (existsSync(envPath)) loadEnvFile(envPath);
 const port = Number(process.env.PORT || 8787);
-const adminEmail = process.env.ADMIN_EMAIL || 'info@orjtechnicalservices.com';
+const adminEmail = process.env.ADMIN_EMAIL || 'info@orjtech.com';
 
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',

@@ -21,9 +21,9 @@ That builds and serves the complete site at `http://127.0.0.1:4173`.
 
 ## Admin email delivery
 
-Copy `.env.example` to `.env` and enter the SMTP credentials supplied by the ORJ email provider. The server automatically loads `.env` and sends contact-form and chatbot leads to `ADMIN_EMAIL`, which defaults to `info@orjtechnicalservices.com`.
+Copy `.env.example` to `.env` and enter the SMTP credentials supplied by the ORJ email provider. The server automatically loads `.env` and sends contact-form and chatbot leads to `ADMIN_EMAIL`, which defaults to `info@orjtech.com`.
 
-Until SMTP is connected, every valid request is safely recorded in `data/leads.ndjson`. The contact form and chatbot also generate a prefilled email to `info@orjtechnicalservices.com`, matching the current ORJ site's delivery fallback, while urgent clients can move directly to WhatsApp.
+Until SMTP is connected, every valid request is safely recorded in `data/leads.ndjson`. The contact form and chatbot also generate a prefilled email to `info@orjtech.com`, matching the current ORJ site's delivery fallback, while urgent clients can move directly to WhatsApp.
 
 ## Verification
 

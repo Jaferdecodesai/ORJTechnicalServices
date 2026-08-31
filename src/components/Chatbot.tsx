@@ -34,7 +34,7 @@ function answerCompanyQuestion(input: string) {
     return `The ORJ office is at ${company.address}. The team serves Dubai and the wider UAE.`;
   }
   if (/phone|call|whatsapp|contact|email/.test(query)) {
-    return `Call or WhatsApp ${company.primaryPhone}, use the secondary line ${company.secondaryPhone}, or email ${company.email}.`;
+    return `Call or WhatsApp ORJ directly on ${company.primaryPhone}, or email ${company.email}.`;
   }
   if (/license|licensed|insured|dewa|certif/.test(query)) {
     return `ORJ is a licensed Dubai technical services company, Trade Licence No. ${company.license}, with certified engineers and DEWA-approved works.`;

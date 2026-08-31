@@ -34,7 +34,7 @@ export function ContactPage() {
 
   const whatsappMessage = useMemo(() => {
     const text = form.service ? `Hello ORJ, I would like to enquire about ${form.service}.` : 'Hello ORJ, I would like to request a free quote.';
-    return `https://wa.me/971505740814?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/${company.primaryPhoneHref.replace('+', '')}?text=${encodeURIComponent(text)}`;
   }, [form.service]);
 
   function updateField(field: keyof FormState, value: string) {
@@ -61,7 +61,7 @@ export function ContactPage() {
       <PageHero
         eyebrow="Reach us"
         title="Contact us"
-        body="Tell us what you need. Both numbers are live: call or WhatsApp, whichever is easier."
+        body="Tell us what you need. Call or WhatsApp our direct ORJ contact number, whichever is easier."
         meta="Response target under one hour · Open 24 hours · Dubai & UAE"
       />
       <section className="section contact-page grid-surface">
@@ -69,26 +69,18 @@ export function ContactPage() {
           <Reveal>
             <SectionHeader
               eyebrow="Get in touch"
-              title="Two live numbers. One clear next step."
+              title="One direct number. One clear next step."
               body="WhatsApp is the fastest way to reach us. Send a photo of the job and the team will come back with the next step."
             />
           </Reveal>
           <div className="contact-page__layout">
             <Reveal className="contact-details">
               <div className="contact-line contact-line--primary">
-                <span><Phone size={20} />Primary</span>
+                <span><Phone size={20} />Direct contact</span>
                 <a href={`tel:${company.primaryPhoneHref}`}>{company.primaryPhone}</a>
                 <div>
                   <a href={`tel:${company.primaryPhoneHref}`}>Call</a>
                   <a href={company.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={15} /></a>
-                </div>
-              </div>
-              <div className="contact-line">
-                <span><Phone size={20} />Secondary</span>
-                <a href={`tel:${company.secondaryPhoneHref}`}>{company.secondaryPhone}</a>
-                <div>
-                  <a href={`tel:${company.secondaryPhoneHref}`}>Call</a>
-                  <a href={`https://wa.me/${company.secondaryPhoneHref.replace('+', '')}`} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={15} /></a>
                 </div>
               </div>
               <div className="contact-info-row"><Mail size={20} /><span>Email</span><a href={`mailto:${company.email}`}>{company.email}</a></div>

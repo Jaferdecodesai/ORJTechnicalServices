@@ -31,17 +31,15 @@ export type Project = {
 export const company = {
   name: 'ORJ Technical Services L.L.C',
   arabicName: 'أوآرجي للخدمات الفنية ذ.م.م',
-  primaryPhone: '+971 50 574 0814',
-  primaryPhoneHref: '+971505740814',
-  secondaryPhone: '+971 50 768 2711',
-  secondaryPhoneHref: '+971507682711',
+  primaryPhone: '+971 50 768 2711',
+  primaryPhoneHref: '+971507682711',
   email: 'info@orjtech.com',
   address: 'Twin Tower, 12th Floor, Office No. 43, Deira, Dubai, UAE',
   license: '1551741',
   established: '2014',
   hours: 'Open 24 hours, 7 days a week',
   whatsappUrl:
-    'https://wa.me/971505740814?text=Hello%20ORJ%20Technical%20Services%2C%20I%20would%20like%20to%20enquire%20about%20',
+    'https://wa.me/971507682711?text=Hello%20ORJ%20Technical%20Services%2C%20I%20would%20like%20to%20enquire%20about%20',
 };
 
 export const serviceCategories: ServiceCategory[] = [

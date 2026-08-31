@@ -148,7 +148,6 @@ export function Layout({ children }: { children: ReactNode }) {
             <div className="footer-column footer-contact">
               <h2>Talk to us</h2>
               <a href={`tel:${company.primaryPhoneHref}`}><Phone size={17} />{company.primaryPhone}</a>
-              <a href={`tel:${company.secondaryPhoneHref}`}><Phone size={17} />{company.secondaryPhone}</a>
               <a href={`mailto:${company.email}`}><Mail size={17} />{company.email}</a>
               <p><MapPin size={17} />{company.address}</p>
               <a className="footer-wa" href={company.whatsappUrl} target="_blank" rel="noreferrer">Open WhatsApp <ArrowUpRight size={16} /></a>

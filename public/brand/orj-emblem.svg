@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" role="img" aria-labelledby="title desc">
+  <title id="title">ORJ Technical Services emblem</title>
+  <desc id="desc">A three-lobed Cypress rotor surrounding a Copper hardhat worker.</desc>
+  <defs>
+    <mask id="rotor-cut">
+      <rect width="260" height="260" fill="#000"/>
+      <circle cx="130" cy="130" r="98" fill="#fff"/>
+      <circle cx="237.39" cy="68" r="86.24" fill="#000"/>
+      <circle cx="22.61" cy="68" r="86.24" fill="#000"/>
+      <circle cx="130" cy="254" r="86.24" fill="#000"/>
+      <circle cx="130" cy="132" r="39" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="260" height="260" fill="#14453A" mask="url(#rotor-cut)"/>
+  <g fill="none" stroke="#B7794E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M114 119c1.6-12 8.4-19 16-19s14.4 7 16 19"/>
+    <path d="M110 121h40"/>
+    <path d="M117 120v5c0 10.5 5.8 18 13 18s13-7.5 13-18v-5"/>
+    <path d="M118 146 130 161l12-15"/>
+    <path d="M116 146c-11 3-18 9-20 21v12h68v-12c-2-12-9-18-20-21"/>
+    <path d="M130 161v18M106 162v17M154 162v17"/>
+  </g>
+</svg>

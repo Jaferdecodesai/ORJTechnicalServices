@@ -51,6 +51,7 @@ export function HomePage() {
     const dock = heroDockRef.current;
     if (!hero || !dock) return;
 
+    document.body.classList.add('home-hero-in-view');
     const heroObserver = new IntersectionObserver(
       ([entry]) => document.body.classList.toggle('home-hero-in-view', entry.isIntersecting),
       { threshold: 0.05 },
@@ -81,29 +82,31 @@ export function HomePage() {
         </Suspense>
         <div className="shell home-hero__inner">
           <div className="home-hero__content">
-            <p className="eyebrow"><span />Dubai · United Arab Emirates</p>
-            <h1>One licensed team for every <em>technical job</em> in your building.</h1>
+            <p className="eyebrow"><span />Technical manpower · Dubai & UAE</p>
+            <h1>Skilled technical people, <em>ready for the work.</em></h1>
             <p className="hero-lead">
-              Electrical, plumbing, air conditioning, automation, security, fit-out and specialist equipment installation across Dubai and the UAE since 2014.
+              ORJ supplies and coordinates technical manpower across electrical, plumbing, HVAC, automation, security, fit-out and specialist installation work.
             </p>
             <div className="hero-mobile-dock" ref={heroDockRef}>
               <div className="hero-actions">
                 <Link className="button button--primary" to="/contact">Get a free quote <ArrowUpRight size={18} /></Link>
-                <a className="button button--glass" href={`tel:${company.primaryPhoneHref}`}><Phone size={18} />Call {company.primaryPhone}</a>
+                <a className="button button--glass" href={`tel:${company.primaryPhoneHref}`}>
+                  <Phone size={18} /><span className="hero-call-full">Call {company.primaryPhone}</span><span className="hero-call-short">Call ORJ</span>
+                </a>
               </div>
               <div className="hero-proof" aria-label="Company assurances">
-                <span><ShieldCheck size={17} />Licensed & insured</span>
-                <span><BadgeCheck size={17} />Certified engineers</span>
-                <span><Clock3 size={17} />24/7 emergency support</span>
+                <span><ShieldCheck size={17} />Licensed Dubai company</span>
+                <span><BadgeCheck size={17} />Eight technical disciplines</span>
+                <span><Clock3 size={17} />24/7 direct contact</span>
                 <span className="hero-proof__license"><ShieldCheck size={17} />Licence {company.license}</span>
               </div>
             </div>
           </div>
           <div className="hero-readout" aria-label="ORJ company metrics">
-            <div className="hero-readout__signal"><i />Systems online</div>
+            <div className="hero-readout__signal"><i />Deployment field</div>
             <dl>
               <div><dt>Response target</dt><dd>&lt; 1 hr</dd></div>
-              <div><dt>Service network</dt><dd>25</dd></div>
+              <div><dt>Technical disciplines</dt><dd>8</dd></div>
               <div><dt>Coverage</dt><dd>UAE</dd></div>
             </dl>
             <span className="hero-readout__license">Trade Licence {company.license}</span>
@@ -113,7 +116,7 @@ export function HomePage() {
 
       <section className="promise-band">
         <div className="shell promise-band__inner">
-          <div><Clock3 size={19} /><strong>We answer in under one hour</strong><span>24 hours a day, 7 days a week.</span></div>
+          <div><Clock3 size={19} /><strong>Qualified people. Clear scope. One accountable team.</strong><span>Direct contact, 24 hours a day.</span></div>
           <a href={company.whatsappUrl} target="_blank" rel="noreferrer">Message us now <ArrowUpRight size={17} /></a>
         </div>
       </section>
@@ -123,8 +126,8 @@ export function HomePage() {
           <Reveal>
             <SectionHeader
               eyebrow="What we do"
-              title="Eight trades. One accountable team."
-              body="Power, water, air, automation and finishes, coordinated from the first visit to the final test."
+              title="Eight technical disciplines. One coordinated workforce."
+              body="Power, water, air, automation and finishes, supported by skilled people from the first site visit to final testing."
             />
           </Reveal>
           <div className="service-card-grid">
@@ -193,16 +196,16 @@ export function HomePage() {
         <div className="shell company-band__inner">
           <Reveal className="company-band__copy">
             <p className="eyebrow eyebrow--light"><span />About ORJ</p>
-            <h2>A Dubai company built on workmanship.</h2>
-            <p>ORJ Technical Services L.L.C is a Dubai-based technical services company delivering HVAC, MEP and electromechanical maintenance across the UAE since 2014.</p>
-            <p>From single-villa AC installations to full facility maintenance contracts, certified engineers combine rapid response with workmanship that lasts and quotations you can actually read.</p>
+            <h2>A Dubai technical workforce built on workmanship.</h2>
+            <p>ORJ Technical Services L.L.C is a Dubai-based technical manpower supplier supporting HVAC, MEP, fit-out and electromechanical work across the UAE since 2014.</p>
+            <p>From focused installation requirements to multi-discipline technical scopes, ORJ coordinates the people, communication and workmanship needed on site.</p>
             <Link className="button button--signal" to="/about">Meet ORJ <ArrowUpRight size={18} /></Link>
           </Reveal>
           <Reveal className="company-band__identity" delay={0.08}>
-            <img src="/brand/emblem.png" alt="ORJ emblem" />
+            <img src="/brand/orj-emblem.svg" alt="ORJ emblem" />
             <strong>{company.arabicName}</strong>
             <span>ORJ Technical Services L.L.C</span>
-            <small>HVAC · MEP · Electromechanical maintenance</small>
+            <small>Technical manpower · HVAC · MEP · Fit-out</small>
             <p>{company.address}</p>
           </Reveal>
         </div>

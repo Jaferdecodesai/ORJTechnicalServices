@@ -18,7 +18,7 @@ export function ServicesPage() {
       <PageHero
         eyebrow="What we offer"
         title="Our services"
-        body="25 services across eight trades for villas, offices, retail and industrial sites across Dubai and the UAE."
+        body="Skilled technical manpower across 25 services and eight disciplines for villas, offices, retail and industrial sites across Dubai and the UAE."
         meta="Licensed Dubai team · Response target under one hour · Open 24/7"
       />
       <section className="section service-directory">
@@ -26,8 +26,8 @@ export function ServicesPage() {
           <Reveal>
             <SectionHeader
               eyebrow="Service network"
-              title="Power, water, air and finishes, coordinated."
-              body="Quoted in plain language and delivered by people who do the work themselves. Jump to a trade below or explore every service."
+              title="Eight disciplines. One coordinated workforce."
+              body="Skilled people, clear scope and accountable delivery. Jump to a discipline below or explore every service."
             />
           </Reveal>
           <nav className="service-jump" aria-label="Jump to service category">

@@ -27,6 +27,9 @@ function answerCompanyQuestion(input: string) {
   if (/service|what do you do|offer|trade/.test(query)) {
     return `ORJ covers 25 services across eight trades: ${serviceCategories.map((item) => item.name).join(', ')}.`;
   }
+  if (/manpower|worker|workforce|technician|labour|staff|crew/.test(query)) {
+    return 'ORJ supplies and coordinates skilled technical manpower across eight disciplines and 25 services. Share the trade, site, timing and scope, and I can prepare a request for the team.';
+  }
   if (/hour|open|24|emergency|response|available/.test(query)) {
     return 'ORJ is open 24 hours a day, 7 days a week, and aims to respond in under one hour.';
   }
@@ -48,7 +51,7 @@ function answerCompanyQuestion(input: string) {
   if (/hello|hi|hey|good morning|good evening/.test(query)) {
     return 'Hello. Tell me what system or space you need help with, and I will point you to the right ORJ service.';
   }
-  return 'ORJ handles technical work involving power, water, air, automation, security, machinery, fit-out and ongoing maintenance. Describe the job and I will identify the closest service, or I can prepare a quote request.';
+  return 'ORJ supplies skilled technical people for work involving power, water, air, automation, security, machinery, fit-out and ongoing maintenance. Describe the site and requirement and I will identify the closest service, or prepare a quote request.';
 }
 
 export function Chatbot() {

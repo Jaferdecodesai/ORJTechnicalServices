@@ -12,8 +12,8 @@ const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({
 function PageLoader() {
   return (
     <div className="page-loader" role="status">
-      <img src="/brand/emblem.png" alt="" />
-      <span>Preparing ORJ systems</span>
+      <img src="/brand/orj-emblem.svg" alt="" />
+      <span>Preparing ORJ workforce</span>
     </div>
   );
 }
@@ -45,10 +45,10 @@ export default function App() {
   return (
     <Layout>
       <Suspense fallback={<PageLoader />}>
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}

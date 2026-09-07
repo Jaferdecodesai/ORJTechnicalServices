@@ -61,7 +61,7 @@ export function ContactPage() {
       <PageHero
         eyebrow="Reach us"
         title="Contact us"
-        body="Tell us what you need. Call or WhatsApp our direct ORJ contact number, whichever is easier."
+        body="Tell us the site, technical discipline, timing and workforce requirement. Call or WhatsApp our direct ORJ contact number."
         meta="Response target under one hour · Open 24 hours · Dubai & UAE"
       />
       <section className="section contact-page grid-surface">
@@ -70,7 +70,7 @@ export function ContactPage() {
             <SectionHeader
               eyebrow="Get in touch"
               title="One direct number. One clear next step."
-              body="WhatsApp is the fastest way to reach us. Send a photo of the job and the team will come back with the next step."
+              body="WhatsApp is the fastest way to reach us. Share the site, trade, schedule and scope, and the team will map the next step."
             />
           </Reveal>
           <div className="contact-page__layout">
@@ -132,7 +132,7 @@ export function ContactPage() {
                 </div>
                 <div className="field">
                   <label htmlFor="contact-message">Message *</label>
-                  <textarea id="contact-message" name="message" rows={5} value={form.message} onChange={(event) => updateField('message', event.target.value)} required placeholder="Describe the job, location and what needs doing." />
+                  <textarea id="contact-message" name="message" rows={5} value={form.message} onChange={(event) => updateField('message', event.target.value)} required placeholder="Describe the site, trade, timing and workforce requirement." />
                 </div>
                 <button className="button button--primary form-submit" type="submit" disabled={status.type === 'submitting'}>
                   {status.type === 'submitting' ? 'Sending request' : 'Send message'} <Send size={18} />

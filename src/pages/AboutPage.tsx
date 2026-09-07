@@ -27,20 +27,20 @@ export function AboutPage() {
       <PageHero
         eyebrow="About us"
         title="Our company"
-        body="A Dubai-based team delivering technical services with professionalism, technical clarity and care."
+        body="A Dubai-based technical manpower team delivering skilled people, clear coordination and accountable project support."
         meta={`${company.established} established · Licensed in Dubai · HVAC · MEP · Electromechanical`}
       />
       <section className="section about-story">
         <div className="shell about-story__inner">
           <Reveal className="about-story__copy">
             <SectionHeader eyebrow="Our story" title="Who is ORJ Technical Services?" />
-            <p>ORJ Technical Services L.L.C. is a Dubai-based company specialising in air conditioning, ventilation, interior fit-outs and technical maintenance.</p>
-            <p>Founded with a commitment to quality and reliability, ORJ has grown into a trusted name for businesses and residents across the UAE. Certified engineers and skilled technicians bring decades of combined experience to every project.</p>
-            <p>We work with developers, facility managers, contractors and private clients, delivering tailored solutions that meet each client's requirements and budget.</p>
+            <p>ORJ Technical Services L.L.C. is a Dubai-based technical manpower supplier supporting air conditioning, ventilation, MEP, interior fit-outs and technical maintenance.</p>
+            <p>Founded with a commitment to quality and reliability, ORJ brings certified engineers and skilled technicians into one coordinated workforce for technical project requirements.</p>
+            <p>We work with developers, facility managers, contractors and private clients, matching the right technical discipline to each scope, schedule and site.</p>
           </Reveal>
           <Reveal className="about-story__identity" delay={0.08}>
             <div className="about-story__rings" aria-hidden="true" />
-            <img src="/brand/emblem.png" alt="ORJ emblem" />
+            <img src="/brand/orj-emblem.svg" alt="ORJ emblem" />
             <span lang="ar" dir="rtl">{company.arabicName}</span>
             <strong>ORJ Technical Services L.L.C</strong>
             <small>Dubai · UAE · Est. 2014</small>

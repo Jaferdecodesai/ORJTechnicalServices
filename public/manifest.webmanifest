@@ -1,17 +1,17 @@
 {
   "name": "ORJ Technical Services L.L.C",
   "short_name": "ORJ",
-  "description": "Licensed technical services across Dubai and the UAE.",
+  "description": "Skilled technical manpower for construction and technical service requirements across Dubai and the UAE.",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#f5faf7",
-  "background_color": "#f5faf7",
+  "theme_color": "#F4F2EE",
+  "background_color": "#F4F2EE",
   "icons": [
     {
-      "src": "/brand/emblem.png",
-      "sizes": "1024x1024",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "/brand/orj-emblem.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ]
 }

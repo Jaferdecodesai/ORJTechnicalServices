@@ -25,10 +25,10 @@ const navItems = [
 function Brand() {
   return (
     <Link className="brand" to="/" aria-label="ORJ Technical Services home">
-      <img src="/brand/emblem.png" alt="ORJ emblem" />
+      <img src="/brand/orj-emblem.svg" alt="ORJ emblem" />
       <span className="brand__copy">
-        <strong>ORJ Technical Services</strong>
-        <small>Dubai · UAE · Est. 2014</small>
+        <strong>ORJ</strong>
+        <small>Technical Services L.L.C</small>
       </span>
     </Link>
   );
@@ -131,7 +131,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <div className="shell footer-grid">
             <div className="footer-brand">
               <Brand />
-              <p>Power, water, air, automation, security and specialist installation delivered by one licensed Dubai team.</p>
+              <p>Skilled technical people for power, water, air, automation, security, fit-out and specialist installation.</p>
               <p className="footer-arabic" lang="ar" dir="rtl">{company.arabicName}</p>
               <span>Licensed in Dubai · Trade Licence No. {company.license}</span>
             </div>

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "project": {
+    "name": "orj-technical-services",
+    "productType": "B2B technical manpower supplier website",
+    "stack": ["react", "vite", "framer-motion", "react-three-fiber"]
+  },
+  "sources": {
+    "tokens": ["design-system/MASTER.md", "src/brand.css"],
+    "components": ["src/components", "src/pages"],
+    "assets": ["public/brand", "public/images"],
+    "instructions": ["design-system/MASTER.md"]
+  },
+  "design": {
+    "colorMode": "light",
+    "colors": {
+      "graphite": "#0F1315",
+      "cypress": "#14453A",
+      "zinc": "#8C979B",
+      "copper": "#B7794E",
+      "mist": "#D9DEDB",
+      "bone": "#F4F2EE"
+    },
+    "typography": {"display": "Instrument Sans", "technical": "Geist Mono"},
+    "spacing": {"base": 8, "contentMax": 1240},
+    "radius": {"small": 4, "medium": 8},
+    "shadows": {"panel": "0 18px 50px rgba(15,19,21,.08)"},
+    "motion": {"fast": 180, "standard": 320, "reveal": 480},
+    "density": "balanced"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": ["lucide-react"],
+    "patterns": ["editorial grid", "ruled bands", "technical metadata"]
+  },
+  "constraints": {
+    "must": ["WCAG AA", "44px mobile targets", "reduced motion", "responsive 4-column mobile grid"],
+    "avoid": ["gradients", "glassmorphism", "decorative orbs", "unapproved colors", "nested cards"]
+  },
+  "decisions": [
+    "Use an editorial industrial light system derived only from the approved brand manual.",
+    "Represent coordinated technical manpower with a low-poly 3D worker formation.",
+    "Retain React, Framer Motion and React Three Fiber to preserve the proven application stack."
+  ]
+}

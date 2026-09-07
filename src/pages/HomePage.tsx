@@ -85,12 +85,12 @@ export function HomePage() {
           </div>
 
           <div className="home-hero__content">
-            <h1>Skilled trades, <em>supplied to programme.</em></h1>
+            <h1>Technical Skilled Manpower, <em>Delivered On Schedule.</em></h1>
             <div className="hero-body">
               <p className="hero-lead">
-                ORJ supplies and coordinates skilled technical manpower for construction companies
-                and builders across the UAE — electrical, plumbing, HVAC, automation, security,
-                fit-out and specialist installation, carried out by people who have done the work before.
+                ORJ supplies fully coordinated, trade-tested technical crews for major construction
+                and fit-out projects across the UAE. From MEP and HVAC to ELV and automation, we
+                deploy specialists who execute from day one.
               </p>
               <div className="hero-actions" ref={heroDockRef}>
                 <Link className="button button--signal" to="/contact">

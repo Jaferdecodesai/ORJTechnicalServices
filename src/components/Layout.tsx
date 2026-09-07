@@ -22,10 +22,16 @@ const navItems = [
   { to: '/contact', label: 'Contact' },
 ];
 
-function Brand() {
+function Brand({ reversed = false }: { reversed?: boolean }) {
+  // 01 The Emblem: placed from the vector master, never redrawn.
+  // On Graphite/Cypress grounds the emblem is set in Bone, one colour.
   return (
     <Link className="brand" to="/" aria-label="ORJ Technical Services home">
-      <img src="/brand/orj-emblem.svg" alt="ORJ emblem" />
+      <img
+        className="brand__emblem"
+        src={reversed ? '/brand/emblem-bone.svg' : '/brand/emblem.svg'}
+        alt="ORJ emblem"
+      />
       <span className="brand__copy">
         <strong>ORJ</strong>
         <small>Technical Services L.L.C</small>
@@ -130,7 +136,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="site-footer__top">
           <div className="shell footer-grid">
             <div className="footer-brand">
-              <Brand />
+              <Brand reversed />
               <p>Skilled technical people for power, water, air, automation, security, fit-out and specialist installation.</p>
               <p className="footer-arabic" lang="ar" dir="rtl">{company.arabicName}</p>
               <span>Licensed in Dubai · Trade Licence No. {company.license}</span>

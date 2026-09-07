@@ -25,6 +25,7 @@ export function AboutPage() {
   return (
     <>
       <PageHero
+        index="03 — The company"
         eyebrow="About us"
         title="Our company"
         body="A Dubai-based technical manpower team delivering skilled people, clear coordination and accountable project support."
@@ -40,7 +41,7 @@ export function AboutPage() {
           </Reveal>
           <Reveal className="about-story__identity" delay={0.08}>
             <div className="about-story__rings" aria-hidden="true" />
-            <img src="/brand/orj-emblem.svg" alt="ORJ emblem" />
+            <img src="/brand/emblem.svg" alt="ORJ emblem" />
             <span lang="ar" dir="rtl">{company.arabicName}</span>
             <strong>ORJ Technical Services L.L.C</strong>
             <small>Dubai · UAE · Est. 2014</small>

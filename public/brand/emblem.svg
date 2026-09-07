@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ORJ emblem">
+  <defs>
+    <mask id="rotor-mask-emblem">
+      <rect width="512" height="512" fill="white" />
+      <circle cx="256.0" cy="36.0" r="140" fill="black" />
+      <circle cx="446.52558883257655" cy="366.0" r="140" fill="black" />
+      <circle cx="65.47441116742348" cy="366.0" r="140" fill="black" />
+      <circle cx="256" cy="256" r="54" fill="black" />
+      <line x1="256" y1="256" x2="406.0" y2="-3.807621135331601" stroke="black" stroke-width="16" stroke-linecap="round" />
+      <line x1="256" y1="256" x2="406.0" y2="515.8076211353316" stroke="black" stroke-width="16" stroke-linecap="round" />
+      <line x1="256" y1="256" x2="-44.0" y2="256.00000000000006" stroke="black" stroke-width="16" stroke-linecap="round" />
+    </mask>
+  </defs>
+  <circle cx="256" cy="256" r="220" fill="#14453A" mask="url(#rotor-mask-emblem)" />
+  <g transform="translate(256, 258) scale(0.5)">
+    <!-- Hard Hat Dome -->
+    <path d="M -36 -26 A 36 36 0 0 1 36 -26" fill="none" stroke="#B7794E" stroke-width="12" stroke-linecap="round" />
+    <!-- Hat Brim -->
+    <path d="M -50 -26 L 50 -26" stroke="#B7794E" stroke-width="12" stroke-linecap="round" />
+    <!-- Hat Ridge -->
+    <path d="M 0 -62 V -36" stroke="#B7794E" stroke-width="10" stroke-linecap="round" />
+    <!-- Face -->
+    <path d="M -26 -26 V -14 A 26 26 0 0 0 26 -14 V -26" fill="none" stroke="#B7794E" stroke-width="12" stroke-linecap="round" />
+    <!-- Shoulders (clean contour, arrow line removed) -->
+    <path d="M -68 55 C -68 20, -38 10, 0 10 C 38 10, 68 20, 68 55" fill="none" stroke="#B7794E" stroke-width="14" stroke-linecap="round" />
+  </g>
+</svg>

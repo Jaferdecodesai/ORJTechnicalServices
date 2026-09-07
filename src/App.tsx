@@ -12,7 +12,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage').then((module) => ({
 function PageLoader() {
   return (
     <div className="page-loader" role="status">
-      <img src="/brand/orj-emblem.svg" alt="" />
+      <img src="/brand/emblem.svg" alt="" />
       <span>Preparing ORJ workforce</span>
     </div>
   );

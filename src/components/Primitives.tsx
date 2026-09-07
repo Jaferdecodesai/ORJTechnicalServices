@@ -45,6 +45,24 @@ export function Reveal({ children, className = '', delay = 0 }: { children: Reac
   );
 }
 
+export function SpecHead({
+  id,
+  meta,
+  light = false,
+}: {
+  id: string;
+  meta: string;
+  light?: boolean;
+}) {
+  // The header rule from the ORJ guideline pages: index left, meta right, rule beneath.
+  return (
+    <div className={`spec-head${light ? ' spec-head--light' : ''}`} aria-hidden="true">
+      <span className="spec-head__id">{id}</span>
+      <span className="spec-head__meta">{meta}</span>
+    </div>
+  );
+}
+
 export function SectionHeader({
   eyebrow,
   title,
@@ -65,11 +83,24 @@ export function SectionHeader({
   );
 }
 
-export function PageHero({ eyebrow, title, body, meta }: { eyebrow: string; title: string; body: string; meta?: string }) {
+export function PageHero({
+  eyebrow,
+  title,
+  body,
+  meta,
+  index,
+}: {
+  eyebrow: string;
+  title: string;
+  body: string;
+  meta?: string;
+  index?: string;
+}) {
   return (
     <section className="page-hero grid-surface">
       <div className="page-hero__glow" aria-hidden="true" />
       <div className="shell page-hero__inner">
+        <SpecHead id={index ?? eyebrow} meta="ORJ / Technical Services L.L.C" light />
         <Reveal>
           <p className="eyebrow"><span />{eyebrow}</p>
           <h1>{title}</h1>

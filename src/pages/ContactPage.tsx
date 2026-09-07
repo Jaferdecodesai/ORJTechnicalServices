@@ -59,6 +59,7 @@ export function ContactPage() {
   return (
     <>
       <PageHero
+        index="04 — Contact"
         eyebrow="Reach us"
         title="Contact us"
         body="Tell us the site, technical discipline, timing and workforce requirement. Call or WhatsApp our direct ORJ contact number."

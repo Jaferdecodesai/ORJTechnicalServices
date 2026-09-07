@@ -33,6 +33,7 @@ export function PortfolioPage() {
   return (
     <>
       <PageHero
+        index="02 — Recent work"
         eyebrow="Our work"
         title="Recent work across Dubai"
         body="16 photographs from two recent jobs, each captioned with what was actually done. Client and property identities remain private."
@@ -49,7 +50,13 @@ export function PortfolioPage() {
           </Reveal>
           <div className="portfolio-filters" role="group" aria-label="Filter portfolio">
             {(['All', 'Specialist equipment', 'Fit-out & tiling'] as Filter[]).map((item) => (
-              <button key={item} type="button" className={filter === item ? 'active' : ''} onClick={() => setFilter(item)}>
+              <button
+                key={item}
+                type="button"
+                className={filter === item ? 'active' : ''}
+                aria-pressed={filter === item}
+                onClick={() => setFilter(item)}
+              >
                 {item}
               </button>
             ))}

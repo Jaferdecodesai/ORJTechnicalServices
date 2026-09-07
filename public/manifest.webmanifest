@@ -4,11 +4,11 @@
   "description": "Skilled technical manpower for construction and technical service requirements across Dubai and the UAE.",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#F4F2EE",
-  "background_color": "#F4F2EE",
+  "theme_color": "#0F1315",
+  "background_color": "#0F1315",
   "icons": [
     {
-      "src": "/brand/orj-emblem.svg",
+      "src": "/brand/emblem.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

@@ -16,6 +16,7 @@ export function ServicesPage() {
   return (
     <>
       <PageHero
+        index="01 — Services"
         eyebrow="What we offer"
         title="Our services"
         body="Skilled technical manpower across 25 services and eight disciplines for villas, offices, retail and industrial sites across Dubai and the UAE."

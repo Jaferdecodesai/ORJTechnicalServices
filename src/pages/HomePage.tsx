@@ -12,7 +12,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { company, projects, serviceCategories } from '../data';
 import { ContactStrip } from '../components/ContactStrip';
-import { CategoryIcon, Reveal, SectionHeader, TextLink } from '../components/Primitives';
+import { CategoryIcon, Reveal, SectionHeader, SpecHead, TextLink } from '../components/Primitives';
 
 const EngineeringScene = lazy(() =>
   import('../components/EngineeringScene').then((module) => ({ default: module.EngineeringScene })),
@@ -74,60 +74,61 @@ export function HomePage() {
   return (
     <>
       <section className="home-hero" ref={heroRef}>
-        <div className="home-hero__image" aria-hidden="true" />
-        <div className="home-hero__wash" aria-hidden="true" />
-        <div className="home-hero__grid" aria-hidden="true" />
-        <Suspense fallback={<div className="scene-loader">Loading engineering view</div>}>
+        <div className="hero-rules" aria-hidden="true" />
+        <Suspense fallback={null}>
           <EngineeringScene />
         </Suspense>
         <div className="shell home-hero__inner">
+          <div className="hero-index">
+            <span><strong>ORJ</strong> — Technical manpower supply</span>
+            <span>Dubai · United Arab Emirates</span>
+          </div>
+
           <div className="home-hero__content">
-            <p className="eyebrow"><span />Technical manpower · Dubai & UAE</p>
-            <h1>Skilled technical people, <em>ready for the work.</em></h1>
-            <p className="hero-lead">
-              ORJ supplies and coordinates technical manpower across electrical, plumbing, HVAC, automation, security, fit-out and specialist installation work.
-            </p>
-            <div className="hero-mobile-dock" ref={heroDockRef}>
-              <div className="hero-actions">
-                <Link className="button button--primary" to="/contact">Get a free quote <ArrowUpRight size={18} /></Link>
-                <a className="button button--glass" href={`tel:${company.primaryPhoneHref}`}>
-                  <Phone size={18} /><span className="hero-call-full">Call {company.primaryPhone}</span><span className="hero-call-short">Call ORJ</span>
+            <h1>Skilled trades, <em>supplied to programme.</em></h1>
+            <div className="hero-body">
+              <p className="hero-lead">
+                ORJ supplies and coordinates skilled technical manpower for construction companies
+                and builders across the UAE — electrical, plumbing, HVAC, automation, security,
+                fit-out and specialist installation, carried out by people who have done the work before.
+              </p>
+              <div className="hero-actions" ref={heroDockRef}>
+                <Link className="button button--signal" to="/contact">
+                  Request manpower <ArrowUpRight size={18} />
+                </Link>
+                <a className="button button--ghost-light" href={`tel:${company.primaryPhoneHref}`}>
+                  <Phone size={18} />
+                  <span className="hero-call-full">Call {company.primaryPhone}</span>
+                  <span className="hero-call-short">Call ORJ</span>
                 </a>
-              </div>
-              <div className="hero-proof" aria-label="Company assurances">
-                <span><ShieldCheck size={17} />Licensed Dubai company</span>
-                <span><BadgeCheck size={17} />Eight technical disciplines</span>
-                <span><Clock3 size={17} />24/7 direct contact</span>
-                <span className="hero-proof__license"><ShieldCheck size={17} />Licence {company.license}</span>
               </div>
             </div>
           </div>
-          <div className="hero-readout" aria-label="ORJ company metrics">
-            <div className="hero-readout__signal"><i />Deployment field</div>
-            <dl>
-              <div><dt>Response target</dt><dd>&lt; 1 hr</dd></div>
-              <div><dt>Technical disciplines</dt><dd>8</dd></div>
-              <div><dt>Coverage</dt><dd>UAE</dd></div>
-            </dl>
-            <span className="hero-readout__license">Trade Licence {company.license}</span>
-          </div>
+
+          <dl className="hero-spec" aria-label="ORJ deployment specification">
+            <div><dt>Trades supplied</dt><dd>08</dd></div>
+            <div><dt>Response target</dt><dd>&lt; 1 hr</dd></div>
+            <div><dt>Coverage</dt><dd>UAE</dd></div>
+            <div><dt>Trade licence</dt><dd>{company.license}</dd></div>
+          </dl>
         </div>
       </section>
 
       <section className="promise-band">
         <div className="shell promise-band__inner">
-          <div><Clock3 size={19} /><strong>Qualified people. Clear scope. One accountable team.</strong><span>Direct contact, 24 hours a day.</span></div>
+          <div><Clock3 size={19} /><strong>Qualified people, on site, to your programme.</strong><span>Direct contact · 24 hours</span></div>
           <a href={company.whatsappUrl} target="_blank" rel="noreferrer">Message us now <ArrowUpRight size={17} /></a>
         </div>
       </section>
 
       <section className="section services-overview grid-surface">
         <div className="shell">
+          <SpecHead id="01 — Disciplines" meta="ORJ / Technical manpower" />
           <Reveal>
             <SectionHeader
               eyebrow="What we do"
-              title="Eight technical disciplines. One coordinated workforce."
-              body="Power, water, air, automation and finishes, supported by skilled people from the first site visit to final testing."
+              title="Eight disciplines. One workforce you can call on."
+              body="Contractors and builders call ORJ for trades that are ready to work — supplied, supervised and accountable from first site visit to final testing."
             />
           </Reveal>
           <div className="service-card-grid">
@@ -156,6 +157,7 @@ export function HomePage() {
 
       <section className="section featured-project">
         <div className="shell">
+          <SpecHead id="02 — Installation" meta="Crate to commissioned" />
           <div className="featured-project__header">
             <Reveal>
               <SectionHeader
@@ -193,6 +195,9 @@ export function HomePage() {
       </section>
 
       <section className="company-band">
+        <div className="shell">
+          <SpecHead id="03 — The company" meta="Dubai · since 2014" light />
+        </div>
         <div className="shell company-band__inner">
           <Reveal className="company-band__copy">
             <p className="eyebrow eyebrow--light"><span />About ORJ</p>
@@ -202,7 +207,7 @@ export function HomePage() {
             <Link className="button button--signal" to="/about">Meet ORJ <ArrowUpRight size={18} /></Link>
           </Reveal>
           <Reveal className="company-band__identity" delay={0.08}>
-            <img src="/brand/orj-emblem.svg" alt="ORJ emblem" />
+            <img src="/brand/emblem-bone.svg" alt="ORJ emblem" />
             <strong>{company.arabicName}</strong>
             <span>ORJ Technical Services L.L.C</span>
             <small>Technical manpower · HVAC · MEP · Fit-out</small>
@@ -219,6 +224,7 @@ export function HomePage() {
 
       <section className="section values-section grid-surface">
         <div className="shell">
+          <SpecHead id="04 — Why ORJ" meta="Workmanship / accountability" />
           <Reveal>
             <SectionHeader
               eyebrow="Why ORJ"

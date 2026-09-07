@@ -54,6 +54,15 @@ const SITES: Site[] = [
   { position: [2.75, 0, -2.35], floors: 8, width: 1.2, depth: 1.2, trade: 'ELEC' },
 ];
 
+// A phone band is short and narrow, so the field is re-staged rather than scaled:
+// two structures, pulled close, read at size instead of three read small.
+const PHONE_SITES: Site[] = [
+  { position: [-0.05, 0, -0.35], floors: 5, width: 1.4, depth: 1.25, crane: true, trade: 'MEP' },
+  { position: [2.1, 0, -1.5], floors: 7, width: 1.15, depth: 1.15, trade: 'ELEC' },
+];
+
+const PHONE_HUB = new Vector3(-2.15, 0, 1.7);
+
 /* --- The worker: hard hat, head, torso. Echoes the emblem figure. --------- */
 
 function Worker({
@@ -192,6 +201,7 @@ function Structure({ site }: { site: Site }) {
 /* --- The ORJ dispatch hub: the pool of skilled people -------------------- */
 
 function DispatchHub({ isPhone }: { isPhone: boolean }) {
+  const origin = isPhone ? PHONE_HUB : HUB;
   const pool: Array<[number, number, number]> = [
     [-0.5, 0, 0.4],
     [0.0, 0, 0.56],
@@ -203,7 +213,7 @@ function DispatchHub({ isPhone }: { isPhone: boolean }) {
   const visible = isPhone ? pool.slice(0, 4) : pool;
 
   return (
-    <group position={HUB.toArray()}>
+    <group position={origin.toArray()}>
       <mesh position={[0, 0.03, 0]}>
         <cylinderGeometry args={[1.12, 1.12, 0.06, 40]} />
         <meshLambertMaterial color={C.cypress} />
@@ -233,17 +243,18 @@ function SupplyRoute({
   isPhone: boolean;
   reduceMotion: boolean;
 }) {
+  const origin = isPhone ? PHONE_HUB : HUB;
   const target = useMemo(
     () => new Vector3(site.position[0], 0, site.position[2] + site.depth / 2 + 0.62),
     [site],
   );
 
   const curve = useMemo(() => {
-    const mid = HUB.clone().lerp(target, 0.5);
+    const mid = origin.clone().lerp(target, 0.5);
     mid.z += index === 1 ? 1.15 : -0.85;
     mid.y = 0;
-    return new CatmullRomCurve3([HUB.clone(), mid, target.clone()]);
-  }, [target, index]);
+    return new CatmullRomCurve3([origin.clone(), mid, target.clone()]);
+  }, [target, index, origin]);
 
   const route = useMemo(() => {
     const pts = curve.getPoints(64).map((p) => new Vector3(p.x, 0.035, p.z));
@@ -313,6 +324,7 @@ function SupplyRoute({
 
 function DeploymentField({ isPhone, reduceMotion }: SceneProps) {
   const field = useRef<Group>(null);
+  const sites = isPhone ? PHONE_SITES : SITES;
 
   useFrame((state, delta) => {
     if (!field.current || reduceMotion) return;
@@ -325,18 +337,18 @@ function DeploymentField({ isPhone, reduceMotion }: SceneProps) {
   return (
     <group
       ref={field}
-      position={isPhone ? [0.35, -0.72, 0.9] : [0.1, -1.15, 0.4]}
-      scale={isPhone ? 0.86 : 0.93}
-      rotation={[0, isPhone ? 0.22 : 0.16, 0]}
+      position={isPhone ? [0.05, -0.62, 0.6] : [0.1, -1.15, 0.4]}
+      scale={isPhone ? 0.94 : 0.93}
+      rotation={[0, isPhone ? 0.3 : 0.16, 0]}
     >
-      <gridHelper args={isPhone ? [16, 16, C.zinc, C.zinc] : [26, 26, C.zinc, C.zinc]} position={[0, 0, 0]}>
+      <gridHelper args={isPhone ? [12, 12, C.zinc, C.zinc] : [26, 26, C.zinc, C.zinc]} position={[0, 0, 0]}>
         <lineBasicMaterial attach="material" color={C.zinc} transparent opacity={0.16} />
       </gridHelper>
       <DispatchHub isPhone={isPhone} />
-      {SITES.map((site, index) => (
+      {sites.map((site, index) => (
         <Structure key={'s' + index} site={site} />
       ))}
-      {SITES.map((site, index) => (
+      {sites.map((site, index) => (
         <SupplyRoute key={'r' + index} site={site} index={index} isPhone={isPhone} reduceMotion={reduceMotion} />
       ))}
     </group>
@@ -414,7 +426,7 @@ export function EngineeringScene() {
         <Canvas
           role="img"
           aria-label="A three-dimensional field in which hard-hatted ORJ technicians move from a central dispatch hub out to construction structures under build"
-          camera={{ position: isPhone ? [1.15, 3.05, 8.2] : [0.15, 4.3, 13.4], fov: isPhone ? 42 : 33 }}
+          camera={{ position: isPhone ? [0.9, 2.5, 7.4] : [0.15, 4.3, 13.4], fov: isPhone ? 46 : 33 }}
           dpr={isPhone ? 1 : [1, 1.6]}
           frameloop={isVisible && !reduceMotion ? 'always' : 'demand'}
           gl={{ antialias: !isPhone, alpha: true, powerPreference: 'high-performance' }}

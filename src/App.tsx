@@ -32,14 +32,78 @@ export default function App() {
   const location = useLocation();
 
   useEffect(() => {
-    const titles: Record<string, string> = {
-      '/': 'ORJ Technical Services | Dubai',
-      '/services': 'Services | ORJ Technical Services Dubai',
-      '/portfolio': 'Recent Work | ORJ Technical Services Dubai',
-      '/about': 'About | ORJ Technical Services Dubai',
-      '/contact': 'Contact | ORJ Technical Services Dubai',
+    const meta: Record<string, { title: string; description: string }> = {
+      '/': {
+        title: 'ORJ Technical Services | Skilled Technical Manpower in Dubai & UAE',
+        description:
+          'ORJ supplies site-ready technical crews for construction and fit-out projects across the UAE — HVAC, MEP, plumbing, tiling, joinery, ceilings, electrical, plastering and facilities.',
+      },
+      '/services': {
+        title: 'Services | 12 Technical Disciplines | ORJ Technical Services Dubai',
+        description:
+          'Twelve technical disciplines and 36 services: HVAC and climate control, electromechanical MEP, plumbing and drainage, tiling, joinery, CNC ornamentation, wallcoverings, ceilings, electrical, pipe rehabilitation, plastering and deep cleaning.',
+      },
+      '/portfolio': {
+        title: 'Recent Work | ORJ Technical Services Dubai',
+        description:
+          'Photographs from recent ORJ installations and fit-out jobs across Dubai, each captioned with the work actually carried out.',
+      },
+      '/about': {
+        title: 'About ORJ | Technical Manpower Supplier in Dubai',
+        description:
+          'ORJ Technical Services L.L.C has supplied skilled technical manpower across Dubai and the UAE since 2014. Meet the team accountable for your job.',
+      },
+      '/contact': {
+        title: 'Contact ORJ Technical Services | Dubai & UAE',
+        description:
+          'Call, WhatsApp or message ORJ Technical Services in Deira, Dubai. Response target under one hour, open 24 hours.',
+      },
     };
-    document.title = titles[location.pathname] || 'ORJ Technical Services | Dubai';
+    const current = meta[location.pathname] ?? meta['/'];
+    document.title = current.title;
+
+    const setTag = (selector: string, create: () => HTMLElement, value: string, attr: string) => {
+      let tag = document.head.querySelector(selector);
+      if (!tag) {
+        tag = create();
+        document.head.appendChild(tag);
+      }
+      tag.setAttribute(attr, value);
+    };
+
+    const canonical = `https://orjtech.com${location.pathname === '/' ? '/' : location.pathname}`;
+    setTag(
+      'link[rel="canonical"]',
+      () => Object.assign(document.createElement('link'), { rel: 'canonical' }),
+      canonical,
+      'href',
+    );
+    setTag(
+      'meta[name="description"]',
+      () => Object.assign(document.createElement('meta'), { name: 'description' }),
+      current.description,
+      'content',
+    );
+    setTag(
+      'meta[property="og:url"]',
+      () => {
+        const el = document.createElement('meta');
+        el.setAttribute('property', 'og:url');
+        return el;
+      },
+      canonical,
+      'content',
+    );
+    setTag(
+      'meta[property="og:title"]',
+      () => {
+        const el = document.createElement('meta');
+        el.setAttribute('property', 'og:title');
+        return el;
+      },
+      current.title,
+      'content',
+    );
   }, [location.pathname]);
 
   return (

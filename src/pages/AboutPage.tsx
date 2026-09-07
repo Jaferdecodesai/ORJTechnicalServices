@@ -1,7 +1,24 @@
 import { Award, CheckCircle2, Clock3, Crosshair, Eye, Handshake, ShieldCheck, Users } from 'lucide-react';
 import { company } from '../data';
 import { ContactStrip } from '../components/ContactStrip';
-import { PageHero, Reveal, SectionHeader } from '../components/Primitives';
+import { PageHero, Reveal, SectionHeader, SpecHead } from '../components/Primitives';
+
+const team = [
+  {
+    name: 'Rakib Mohammed',
+    role: 'Chief Executive Officer',
+    photo: '/images/team/rakib-mohammed.jpg',
+    principle:
+      'The key decision-maker, staying visible from the first site discussion through scope confirmation and handover.',
+  },
+  {
+    name: 'Mohammad Ali',
+    role: 'Chief Draughtsman',
+    photo: '/images/team/mohammad-ali.jpg',
+    principle:
+      'Turns the site survey into drawings the crew can actually build from, settling dimensions, routes and sequence before the first tool is lifted.',
+  },
+];
 
 const values = [
   {
@@ -27,14 +44,14 @@ export function AboutPage() {
       <PageHero
         index="03 — The company"
         eyebrow="About us"
-        title="Our company"
+        title="Technical Expertise, Deployed on Time."
         body="A Dubai-based technical manpower team delivering skilled people, clear coordination and accountable project support."
         meta={`${company.established} established · Licensed in Dubai · HVAC · MEP · Electromechanical`}
       />
       <section className="section about-story">
         <div className="shell about-story__inner">
           <Reveal className="about-story__copy">
-            <SectionHeader eyebrow="Our story" title="Who is ORJ Technical Services?" />
+            <p className="eyebrow"><span />Our story</p>
             <p>ORJ Technical Services L.L.C. is a Dubai-based technical manpower supplier supporting air conditioning, ventilation, MEP, interior fit-outs and technical maintenance.</p>
             <p>Founded with a commitment to quality and reliability, ORJ brings certified engineers and skilled technicians into one coordinated workforce for technical project requirements.</p>
             <p>We work with developers, facility managers, contractors and private clients, matching the right technical discipline to each scope, schedule and site.</p>
@@ -52,6 +69,33 @@ export function AboutPage() {
           <div><CheckCircle2 size={20} /><strong>15+</strong><span>Projects</span></div>
           <div><Users size={20} /><strong>18+</strong><span>Clients</span></div>
           <div><Clock3 size={20} /><strong>24/7</strong><span>Support</span></div>
+        </div>
+      </section>
+      <section className="section team-section">
+        <div className="shell">
+          <SpecHead id="04 — The team" meta="Accountable people, named" />
+          <Reveal>
+            <SectionHeader
+              eyebrow="Behind ORJ"
+              title="The people accountable for your job."
+              body="Two names you deal with directly, from the first site discussion through to handover."
+            />
+          </Reveal>
+          <div className="team-grid">
+            {team.map((member, index) => (
+              <Reveal key={member.name} className="team-card" delay={index * 0.06}>
+                <div className="team-card__photo">
+                  <img src={member.photo} alt={`${member.name}, ${member.role} at ORJ Technical Services`} loading="lazy" width={794} height={900} />
+                </div>
+                <div className="team-card__body">
+                  <span className="team-card__index">0{index + 1}</span>
+                  <h3>{member.name}</h3>
+                  <span className="team-card__role">{member.role}</span>
+                  <p>{member.principle}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
       <section className="section values-story grid-surface">

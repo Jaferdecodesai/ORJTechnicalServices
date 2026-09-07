@@ -19,7 +19,7 @@ export function ServicesPage() {
         index="01 — Services"
         eyebrow="What we offer"
         title="Our services"
-        body="Skilled technical manpower across 25 services and eight disciplines for villas, offices, retail and industrial sites across Dubai and the UAE."
+        body="Skilled technical manpower across 36 services and twelve disciplines for villas, offices, retail, hospitality and industrial sites across Dubai and the UAE."
         meta="Licensed Dubai team · Response target under one hour · Open 24/7"
       />
       <section className="section service-directory">
@@ -27,7 +27,7 @@ export function ServicesPage() {
           <Reveal>
             <SectionHeader
               eyebrow="Service network"
-              title="Eight disciplines. One coordinated workforce."
+              title="Twelve disciplines. One coordinated workforce."
               body="Skilled people, clear scope and accountable delivery. Jump to a discipline below or explore every service."
             />
           </Reveal>

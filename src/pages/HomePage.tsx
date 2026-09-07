@@ -106,7 +106,7 @@ export function HomePage() {
           </div>
 
           <dl className="hero-spec" aria-label="ORJ deployment specification">
-            <div><dt>Trades supplied</dt><dd>08</dd></div>
+            <div><dt>Trades supplied</dt><dd>12</dd></div>
             <div><dt>Response target</dt><dd>&lt; 1 hr</dd></div>
             <div><dt>Coverage</dt><dd>UAE</dd></div>
             <div><dt>Trade licence</dt><dd>{company.license}</dd></div>
@@ -127,7 +127,7 @@ export function HomePage() {
           <Reveal>
             <SectionHeader
               eyebrow="What we do"
-              title="Eight disciplines. One workforce you can call on."
+              title="Twelve disciplines. One workforce you can call on."
               body="Contractors and builders call ORJ for trades that are ready to work — supplied, supervised and accountable from first site visit to final testing."
             />
           </Reveal>
@@ -151,7 +151,7 @@ export function HomePage() {
               </Reveal>
             ))}
           </div>
-          <div className="section-end-link"><TextLink to="/services">See all 25 services</TextLink></div>
+          <div className="section-end-link"><TextLink to="/services">See all 36 services</TextLink></div>
         </div>
       </section>
 

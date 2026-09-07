@@ -7,7 +7,19 @@ export type ServiceCategory = {
   id: string;
   name: string;
   short: string;
-  icon: 'bolt' | 'droplet' | 'wind' | 'house' | 'shield' | 'wrench' | 'layers' | 'file';
+  icon:
+    | 'wind'
+    | 'cog'
+    | 'droplet'
+    | 'grid'
+    | 'hammer'
+    | 'shapes'
+    | 'roller'
+    | 'layers'
+    | 'bolt'
+    | 'wrench'
+    | 'brush'
+    | 'spray';
   accent: string;
   services: ServiceItem[];
 };
@@ -33,6 +45,8 @@ export const company = {
   arabicName: 'أوآرجي للخدمات الفنية ذ.م.م',
   primaryPhone: '+971 50 768 2711',
   primaryPhoneHref: '+971507682711',
+  secondaryPhone: '+971 50 819 6366',
+  secondaryPhoneHref: '+971508196366',
   email: 'info@orjtech.com',
   address: 'Twin Tower, 12th Floor, Office No. 43, Deira, Dubai, UAE',
   license: '1551741',
@@ -44,199 +58,290 @@ export const company = {
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    id: 'electrical-power',
-    name: 'Electrical & Power',
-    short: 'Power systems engineered, installed and tested.',
-    icon: 'bolt',
-    accent: '#B7794E',
+    id: 'hvac-climate-control',
+    name: 'HVAC & Climate Control',
+    short: 'Cooling installed, balanced and kept running.',
+    icon: 'wind',
+    accent: '#14453A',
     services: [
       {
-        name: 'Electrical Installation & Wiring',
+        name: 'Air conditioning installation, retrofitting, and split/VRF commissioning',
         description:
-          'New circuits, rewiring and dedicated supplies for heavy equipment. Cable sizing and load calculations done properly.',
+          'New split and VRF systems installed and commissioned, existing plant retrofitted, refrigerant charged and airflow balanced before handover.',
       },
       {
-        name: 'Distribution Board Works',
+        name: 'Duct fabrication, hygiene sanitization, and HEPA filter replacement',
         description:
-          'New boards, upgrades, breaker changes, load balancing across phases, correct labelling and schedules.',
+          'Ductwork fabricated to drawing, cleaned and sanitised to hygiene standards, with HEPA and primary filters replaced on schedule.',
       },
       {
-        name: 'Lighting Installation',
+        name: 'Annual Maintenance Contracts (AMC) and emergency cooling repairs',
         description:
-          'Indoor, outdoor and landscape lighting. LED upgrades, dimming and controls.',
+          'Planned preventive visits under contract, plus an emergency line for cooling failures with a response target under one hour.',
+      },
+    ],
+  },
+  {
+    id: 'electromechanical-mep',
+    name: 'Electromechanical (MEP) Engineering',
+    short: 'Pumps, plant rooms and control panels.',
+    icon: 'cog',
+    accent: '#14453A',
+    services: [
+      {
+        name: 'Water booster pump, transfer pump, and motor servicing',
+        description:
+          'Booster and transfer sets stripped, serviced and re-commissioned. Motors tested for insulation, current draw and alignment.',
       },
       {
-        name: 'Testing & Certification',
+        name: 'Central plant room maintenance and equipment overhauls',
         description:
-          'Insulation resistance, earth continuity, loop impedance and RCD testing, with written results you can keep.',
+          'Scheduled plant room maintenance and full equipment overhauls, with readings recorded and handed over in writing.',
+      },
+      {
+        name: 'Low-voltage control panel integration and automation wiring',
+        description:
+          'LV control panels built, integrated and wired for automation, with correct labelling, schedules and functional testing.',
       },
     ],
   },
   {
     id: 'plumbing-drainage',
-    name: 'Plumbing & Drainage',
-    short: 'Reliable water, waste and sanitary systems.',
+    name: 'Plumbing & Drainage Systems',
+    short: 'Water in, waste out, properly routed.',
     icon: 'droplet',
     accent: '#14453A',
     services: [
       {
-        name: 'Water Supply Installation',
+        name: 'Water supply network design with PPR/PEX piping',
         description:
-          'Cold and hot water pipework, valves, filters and pressure systems using potable-approved materials.',
+          'Supply networks designed and installed in PPR and PEX, pressure tested and flushed before the system is signed off.',
       },
       {
-        name: 'Drainage & Waste Systems',
+        name: 'Premium sanitaryware and luxury bathroom fixture installation',
         description:
-          'HDPE and uPVC waste, traps and floor drains, including F&B specification work for commercial kitchens.',
+          'High-end sanitaryware and fixtures set out, installed and sealed to the finish level the specification calls for.',
       },
       {
-        name: 'Taps, Mixers & Sanitaryware',
+        name: 'Drainage lines, soil stacks, and grease trap connectivity',
         description:
-          'Supply and installation of taps, mixers, showers, WCs, basins and water heaters. Replacing worn or leaking fittings and re-piping where needed.',
-      },
-      {
-        name: 'Leak Detection & Repair',
-        description:
-          'Tracing hidden leaks, repairing the cause, and making the finishes good afterwards.',
+          'Drainage runs, soil stacks and grease trap connections installed to correct falls, with access maintained for cleaning.',
       },
     ],
   },
   {
-    id: 'air-conditioning-ventilation',
-    name: 'Air Conditioning & Ventilation',
-    short: 'Cooling, extraction and balanced airflow.',
-    icon: 'wind',
-    accent: '#8C979B',
-    services: [
-      {
-        name: 'Air Conditioning',
-        description:
-          'Supply, installation, servicing and repair of split, ducted and VRF systems.',
-      },
-      {
-        name: 'Kitchen & Extract Ventilation',
-        description:
-          'Extract hoods, ducting, fans and air balancing for kitchens and plant rooms.',
-      },
-    ],
-  },
-  {
-    id: 'smart-home-automation',
-    name: 'Smart Home & Automation',
-    short: 'Connected comfort, access and protection.',
-    icon: 'house',
-    accent: '#B7794E',
-    services: [
-      {
-        name: 'Home Automation',
-        description:
-          'Lighting, climate, curtains and access controlled from your phone or a wall panel. We can integrate with what you already have.',
-      },
-      {
-        name: 'Automatic Curtains & Blinds',
-        description:
-          'Motorised tracks with remote, app or scheduled control. Quiet operation, tidy cabling, linked to your automation system.',
-      },
-      {
-        name: 'Automatic Garage Doors',
-        description:
-          'Motorised doors with safety sensors that stop on obstruction. Remote, keypad and phone access.',
-      },
-      {
-        name: 'Door & Window Sensors',
-        description:
-          'Magnetic contacts that tell you the moment a door or window opens. Alerts straight to your phone, and can trigger lights or alarms.',
-      },
-      {
-        name: 'House Control Sensors',
-        description:
-          'Motion, presence, temperature, humidity, water leak and smoke sensors. Lights that come on as you walk in, and a warning before a small problem becomes a big one.',
-      },
-    ],
-  },
-  {
-    id: 'security-access',
-    name: 'Security & Access',
-    short: 'Visibility and controlled entry, on site or remote.',
-    icon: 'shield',
+    id: 'tiling-surface-cladding',
+    name: 'Tiling & Surface Cladding',
+    short: 'Large-format, stone and waterproofed substrates.',
+    icon: 'grid',
     accent: '#14453A',
     services: [
       {
-        name: 'CCTV Cameras',
+        name: 'Large-format porcelain, ceramic, and mosaic installation',
         description:
-          'Indoor and outdoor cameras with night vision and recording. Watch live on your phone from anywhere. We handle cabling, mounting, recorder and setup.',
+          'Large-format porcelain, ceramic and mosaic laid to a set-out drawing, with levelling clips and consistent joint widths.',
       },
       {
-        name: 'Access Control & Intercom',
+        name: 'Natural marble, granite, and terrazzo floor laying',
         description:
-          'Video intercom, keypad and card entry, and gate automation.',
+          'Natural stone and terrazzo floors laid, shade-matched across batches, then ground and polished as required.',
+      },
+      {
+        name: 'Substrate waterproofing membrane application and epoxy grouting',
+        description:
+          'Waterproofing membranes applied and flood tested before tiling, finished with epoxy grout in wet and high-traffic areas.',
       },
     ],
   },
   {
-    id: 'specialist-equipment',
-    name: 'Specialist Equipment Installation',
-    short: 'Complex equipment taken from crate to commissioned.',
-    icon: 'wrench',
-    accent: '#8C979B',
+    id: 'carpentry-joinery',
+    name: 'Carpentry & Architectural Joinery',
+    short: 'Flooring, bespoke units and fire-rated doors.',
+    icon: 'hammer',
+    accent: '#14453A',
     services: [
       {
-        name: 'Imported & Specialist Equipment',
+        name: 'Engineered wood, solid parquet, and exterior WPC decking',
         description:
-          'Assembly, hardwiring, testing and commissioning of equipment that arrives without an installation team. Wellness and therapy chambers, saunas, gym plant.',
+          'Engineered and solid timber floors laid with correct expansion allowance, plus exterior WPC decking on ventilated subframes.',
       },
       {
-        name: 'Commercial Kitchen Equipment',
+        name: 'Custom wardrobe, vanity, and modular kitchen manufacturing',
         description:
-          'Positioning and connection of water, drainage and power to catering equipment, to F&B specification.',
+          'Wardrobes, vanities and modular kitchens manufactured to site dimensions, then installed, aligned and adjusted.',
+      },
+      {
+        name: 'Fire-rated wooden door, jamb, and architrave fitting',
+        description:
+          'Fire-rated door sets fitted with the correct jambs, architraves, intumescent seals and certified ironmongery.',
       },
     ],
   },
   {
-    id: 'ceilings-finishes-fitout',
-    name: 'Ceilings, Finishes & Fit-Out',
-    short: 'Coordinated interiors, finishes and making good.',
+    id: 'ornamentation-cnc',
+    name: 'Architectural Ornamentation & CNC Works',
+    short: 'Panels, Mashrabiya screens and precision cutting.',
+    icon: 'shapes',
+    accent: '#14453A',
+    services: [
+      {
+        name: 'Decorative 3D wall panel and custom Mashrabiya screen fabrication',
+        description:
+          'Decorative 3D panels and custom Mashrabiya screens fabricated from drawings and fixed to a concealed support system.',
+      },
+      {
+        name: 'GRC, GRP, and gypsum relief molding for classic facades',
+        description:
+          'GRC, GRP and gypsum relief mouldings produced and installed for classical facades and interior feature work.',
+      },
+      {
+        name: 'Precision laser and CNC engraving on wood, metal, and acrylic',
+        description:
+          'Laser and CNC cutting and engraving on wood, metal and acrylic, worked from supplied vector artwork.',
+      },
+    ],
+  },
+  {
+    id: 'wallcoverings-finishes',
+    name: 'Wallcoverings & Finishes',
+    short: 'Wallpaper, murals and acoustic panelling.',
+    icon: 'roller',
+    accent: '#14453A',
+    services: [
+      {
+        name: 'High-end vinyl, silk, and textured wallpaper hanging',
+        description:
+          'Vinyl, silk and textured wallcoverings hung with pattern matched across drops and seams kept tight and flat.',
+      },
+      {
+        name: 'Custom panoramic mural and acoustic wall panel installation',
+        description:
+          'Panoramic murals printed to wall dimensions and installed, plus acoustic panels fixed for sound control.',
+      },
+      {
+        name: 'Wall substrate preparation, smoothing, and old covering removal',
+        description:
+          'Old coverings stripped, substrates repaired, filled and smoothed, then primed ready for the new finish.',
+      },
+    ],
+  },
+  {
+    id: 'ceilings-partitions',
+    name: 'False Ceilings & Drywall Partitions',
+    short: 'Gypsum ceilings, grids and rated partitions.',
     icon: 'layers',
-    accent: '#B7794E',
+    accent: '#14453A',
     services: [
       {
-        name: 'Gypsum Ceilings & Partitions',
+        name: 'Decorative gypsum board ceilings with integrated cove lighting',
         description:
-          'Suspended ceilings, bulkheads, coves and partition walls. We cut in for lights, AC grilles and speakers, then tape, skim and paint to a finished surface.',
+          'Gypsum ceilings built with coves, bulkheads and integrated lighting details, set out level and finished ready for paint.',
       },
       {
-        name: 'Epoxy Resin Flooring',
+        name: 'Acoustic grid systems, metal baffles, and ceiling tiles',
         description:
-          'Seamless resin floors for garages, kitchens, plant rooms and terraces. Hard wearing, chemical and slip resistant, easy to clean.',
+          'Acoustic grid ceilings, metal baffles and tiles installed with services coordinated into the grid.',
       },
       {
-        name: 'Builders Work & Making Good',
+        name: 'Fire-rated drywall partitions and demountable commercial dividers',
         description:
-          'Core drilling, penetrations, fire-stopping, joinery adjustment and reinstatement of finishes.',
+          'Fire-rated drywall partitions built to the required rating, plus demountable dividers for commercial layouts.',
       },
     ],
   },
   {
-    id: 'documentation-support',
-    name: 'Documentation & Support',
-    short: 'Drawings, maintenance and qualified manpower.',
-    icon: 'file',
+    id: 'electrical-lighting',
+    name: 'Electrical Maintenance & Lighting',
+    short: 'Boards, lighting and fault finding.',
+    icon: 'bolt',
     accent: '#14453A',
     services: [
       {
-        name: 'Shop Drawings & Submittals',
+        name: 'Distribution Board (DB) dressing, breaker upgrades, and load balancing',
         description:
-          'Installation drawings, material approval requests and method statements prepared for consultant and authority approval.',
+          'Distribution boards dressed and labelled, breakers upgraded and load balanced across phases with schedules issued.',
       },
       {
-        name: 'Maintenance Contracts',
+        name: 'Architectural LED strips, track systems, and smart lighting controls',
         description:
-          'Scheduled preventive maintenance for villas and commercial premises, with call-out cover.',
+          'Architectural LED strips, track systems and smart controls installed, addressed and scene-set on handover.',
       },
       {
-        name: 'Manpower Supply',
+        name: 'Short-circuit diagnostics, cable repairs, and power outlet additions',
         description:
-          'Skilled technicians and helpers supplied daily, monthly or by project.',
+          'Faults traced and cleared, damaged cabling repaired, and additional outlets and circuits added and tested.',
+      },
+    ],
+  },
+  {
+    id: 'sanitary-pipe-rehabilitation',
+    name: 'Sanitary & Pipe Rehabilitation',
+    short: 'Leak detection, jetting and valve renewal.',
+    icon: 'wrench',
+    accent: '#14453A',
+    services: [
+      {
+        name: 'Acoustic leak detection and concealed water line repairs',
+        description:
+          'Concealed leaks located acoustically to limit opening up, then repaired and the finish made good.',
+      },
+      {
+        name: 'High-pressure drain jetting and root/blockage clearance',
+        description:
+          'Drains cleared by high-pressure jetting, including root ingress and hard blockages, with lines proven after.',
+      },
+      {
+        name: 'Pressure-reducing valve (PRV), mixer, and flush system replacements',
+        description:
+          'PRVs, mixers and flush systems replaced and set to the correct working pressure.',
+      },
+    ],
+  },
+  {
+    id: 'plastering-rendering',
+    name: 'Plastering & Rendering',
+    short: 'Internal plaster, external render, microcement.',
+    icon: 'brush',
+    accent: '#14453A',
+    services: [
+      {
+        name: 'Interior cement-sand plastering and multi-coat putty finishing',
+        description:
+          'Internal cement-sand plaster applied to line and level, then multi-coat putty rubbed down to a paint-ready finish.',
+      },
+      {
+        name: 'Exterior weather-resistant acrylic and monocouche rendering',
+        description:
+          'External acrylic and monocouche renders applied for weather resistance, with beads and movement joints set out.',
+      },
+      {
+        name: 'Seamless microcement and decorative lime-plaster wall treatments',
+        description:
+          'Seamless microcement and decorative lime-plaster treatments applied by hand and sealed for durability.',
+      },
+    ],
+  },
+  {
+    id: 'facilities-deep-cleaning',
+    name: 'Facilities & Deep Cleaning',
+    short: 'Handover cleaning, facades and stone care.',
+    icon: 'spray',
+    accent: '#14453A',
+    services: [
+      {
+        name: 'Post-construction handover cleaning and debris clearing',
+        description:
+          'Full post-construction clean and debris clearance, taking the unit from builders finish to handover condition.',
+      },
+      {
+        name: 'External glass facade and window washing via cradle or rope access',
+        description:
+          'External glass and facades washed by cradle or rope access, using trained operatives and the correct permits.',
+      },
+      {
+        name: 'Diamond-pad marble crystallization, polishing, and stone sealing',
+        description:
+          'Marble crystallised and polished with diamond pads, then sealed to hold the finish under traffic.',
       },
     ],
   },

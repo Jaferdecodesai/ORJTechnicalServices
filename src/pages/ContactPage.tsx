@@ -84,6 +84,7 @@ export function ContactPage() {
                   <a href={company.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp <ArrowUpRight size={15} /></a>
                 </div>
               </div>
+              <div className="contact-info-row"><Phone size={20} /><span>Second line</span><a href={`tel:${company.secondaryPhoneHref}`}>{company.secondaryPhone}</a></div>
               <div className="contact-info-row"><Mail size={20} /><span>Email</span><a href={`mailto:${company.email}`}>{company.email}</a></div>
               <div className="contact-info-row"><MapPin size={20} /><span>Office</span><p>{company.address}</p></div>
               <div className="contact-info-row"><Clock3 size={20} /><span>Hours</span><p>{company.hours}</p></div>

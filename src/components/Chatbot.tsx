@@ -25,10 +25,10 @@ function answerCompanyQuestion(input: string) {
     return `${matchedService.name} is part of ${matchedService.category}. ${matchedService.description} I can collect your details for an itemised quotation.`;
   }
   if (/service|what do you do|offer|trade/.test(query)) {
-    return `ORJ covers 25 services across eight trades: ${serviceCategories.map((item) => item.name).join(', ')}.`;
+    return `ORJ covers 36 services across twelve trades: ${serviceCategories.map((item) => item.name).join(', ')}.`;
   }
   if (/manpower|worker|workforce|technician|labour|staff|crew/.test(query)) {
-    return 'ORJ supplies and coordinates skilled technical manpower across eight disciplines and 25 services. Share the trade, site, timing and scope, and I can prepare a request for the team.';
+    return 'ORJ supplies and coordinates skilled technical manpower across twelve disciplines and 36 services. Share the trade, site, timing and scope, and I can prepare a request for the team.';
   }
   if (/hour|open|24|emergency|response|available/.test(query)) {
     return 'ORJ is open 24 hours a day, 7 days a week, and aims to respond in under one hour.';

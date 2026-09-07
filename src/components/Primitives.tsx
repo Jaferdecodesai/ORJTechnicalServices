@@ -2,28 +2,37 @@ import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight,
-  Bolt,
+  Brush,
+  Cog,
   Droplets,
-  FileCheck2,
-  HousePlug,
+  Grid2x2,
+  Hammer,
   Layers3,
-  ShieldCheck,
+  LayoutPanelTop,
+  PaintRoller,
+  Shapes,
+  SprayCan,
   Wind,
   Wrench,
+  Zap,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { ServiceCategory } from '../data';
 
 const iconMap = {
-  bolt: Bolt,
-  droplet: Droplets,
   wind: Wind,
-  house: HousePlug,
-  shield: ShieldCheck,
-  wrench: Wrench,
+  cog: Cog,
+  droplet: Droplets,
+  grid: Grid2x2,
+  hammer: Hammer,
+  shapes: Shapes,
+  roller: PaintRoller,
   layers: Layers3,
-  file: FileCheck2,
-};
+  bolt: Zap,
+  wrench: Wrench,
+  brush: Brush,
+  spray: SprayCan,
+} satisfies Record<ServiceCategory['icon'], typeof LayoutPanelTop>;
 
 export function CategoryIcon({ category, size = 22 }: { category: ServiceCategory; size?: number }) {
   const Icon = iconMap[category.icon];

@@ -2405,3 +2405,473 @@ body {
   background: var(--graphite);
   color: var(--bone);
 }
+
+/* ============================================================================
+   MOBILE — rebuilt for how a service business is actually used on a phone
+   Thumb-zone actions, a full-screen menu, readable single-column lists.
+   ========================================================================= */
+
+.mobile-action-bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  /* --- 1. Thumb-zone action bar; the floating rail stands down --- */
+
+  .mobile-action-bar {
+    position: fixed;
+    z-index: 45;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--rule-dark);
+    background: var(--graphite);
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(0);
+    transition: transform 260ms var(--ease);
+  }
+
+  body.menu-open .mobile-action-bar {
+    transform: translateY(110%);
+  }
+
+  .mobile-action-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 62px;
+    padding: 10px 12px;
+    color: var(--bone);
+  }
+
+  .mobile-action-bar a + a {
+    border-left: 1px solid var(--rule-dark);
+  }
+
+  .mobile-action-bar__wa {
+    background: var(--cypress);
+  }
+
+  .mobile-action-bar__call svg {
+    color: var(--copper);
+  }
+
+  .mobile-action-bar span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  .mobile-action-bar small {
+    font-family: var(--technical);
+    font-size: 8.5px;
+    font-weight: 400;
+    letter-spacing: var(--track-label);
+    text-transform: uppercase;
+    color: var(--zinc);
+  }
+
+  .mobile-action-bar__wa small {
+    color: var(--mist);
+  }
+
+  /* The old floating rail is redundant once the bar exists. */
+  .contact-widgets {
+    display: none !important;
+  }
+
+  .chat-launcher {
+    right: 12px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    z-index: 44;
+  }
+
+  .chat-panel {
+    bottom: calc(132px + env(safe-area-inset-bottom));
+    max-height: min(600px, calc(100dvh - 190px));
+  }
+
+  /* Nothing is trapped behind the bar. */
+  .site-footer__bottom {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+
+  /* --- 2. Full-screen menu --- */
+
+  .mobile-nav {
+    position: fixed;
+    z-index: 42;
+    inset: var(--header-height) 0 0;
+    overflow-y: auto;
+    background: var(--graphite);
+    border: 0;
+    padding-block: 8px 40px;
+  }
+
+  .mobile-nav nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-nav a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--rule-dark);
+    color: var(--bone);
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: var(--track-headline);
+  }
+
+  .mobile-nav a span {
+    min-width: 26px;
+    color: var(--zinc);
+    font-family: var(--technical);
+    font-size: 10px;
+    letter-spacing: var(--track-label);
+  }
+
+  .mobile-nav a svg {
+    margin-left: auto;
+    color: var(--zinc);
+  }
+
+  .mobile-nav__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule-dark-strong);
+  }
+
+  .mobile-nav__contact a {
+    min-height: 44px;
+    border: 0;
+    font-family: var(--technical);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--mist);
+  }
+
+  .mobile-nav__contact svg {
+    margin-left: 0;
+    color: var(--copper);
+  }
+
+  .mobile-nav__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .mobile-nav__actions .button {
+    width: 100%;
+    min-height: 54px;
+  }
+
+  /* --- 3. Header holds a single line --- */
+
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  .site-header__inner {
+    gap: 12px;
+  }
+
+  .header-actions .button--compact {
+    display: none;
+  }
+
+  .menu-toggle {
+    width: 46px;
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--graphite);
+    color: var(--bone);
+    border-color: var(--graphite);
+  }
+
+  /* --- 4. Hero band --- */
+
+  .hero-spec > div {
+    padding: 16px 12px 18px 0;
+  }
+
+  .hero-spec dd,
+  .hero-spec__value {
+    font-size: 22px;
+  }
+
+  .engineering-scene {
+    height: 300px;
+    border-top: 1px solid var(--rule-dark);
+    border-bottom: 1px solid var(--rule-dark);
+  }
+
+  /* --- 5. Services read as a list, not a hidden carousel --- */
+
+  .service-card-grid {
+    width: 100%;
+    display: grid;
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-right: 0;
+    padding: 0;
+    overflow-x: visible;
+    border-top: 1px solid var(--mist);
+    border-left: 0;
+  }
+
+  .service-card {
+    display: grid;
+    grid-template-columns: 46px 1fr auto;
+    grid-template-areas:
+      'icon title arrow'
+      'icon body arrow';
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 4px;
+    min-height: 0;
+    padding: 20px 2px;
+    border: 0;
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .service-card__top {
+    grid-area: icon;
+    display: block;
+    margin: 0;
+  }
+
+  .service-card__number {
+    display: none;
+  }
+
+  .service-card__icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .service-card h3 {
+    grid-area: title;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  .service-card p {
+    grid-area: body;
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .service-card__footer {
+    grid-area: arrow;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    justify-self: end;
+  }
+
+  .service-card__footer span {
+    display: none;
+  }
+
+  .service-card:hover,
+  .service-card:active {
+    background: transparent;
+    color: inherit;
+  }
+
+  .service-card:active .service-card__icon {
+    background: var(--graphite);
+    color: var(--bone);
+    border-color: var(--graphite);
+  }
+
+  /* --- 6. Sections breathe; type steps down cleanly --- */
+
+  .section-header h2 {
+    font-size: clamp(30px, 8.6vw, 42px);
+  }
+
+  .section-intro {
+    font-size: 15.5px;
+  }
+
+  .promise-band__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .company-band__inner,
+  .about-story__inner,
+  .featured-project__layout,
+  .contact-page__layout {
+    gap: 32px;
+  }
+
+  .hero-actions .button,
+  .button {
+    min-height: 52px;
+  }
+}
+
+/* ============================================================================
+   ABOUT — story typography and the team
+   ========================================================================= */
+
+/* The story carries the section on its own now the question heading is gone. */
+.about-story__copy .eyebrow {
+  margin-bottom: 28px;
+}
+
+.about-story__copy p:not(.eyebrow) {
+  max-width: 56ch;
+  margin: 0 0 22px;
+  color: var(--graphite);
+  font-size: 21px;
+  line-height: 1.52;
+  letter-spacing: -0.005em;
+}
+
+.about-story__copy p:not(.eyebrow):first-of-type {
+  font-size: 24px;
+  line-height: 1.44;
+}
+
+.about-story__copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Team --- */
+
+.team-section {
+  background: var(--bone);
+  border-top: 1px solid var(--mist);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  max-width: 900px;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--mist);
+  background: var(--paper);
+}
+
+.team-card__photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--mist);
+  border-bottom: 1px solid var(--mist);
+}
+
+.team-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.team-card__body {
+  padding: 26px 26px 30px;
+}
+
+.team-card__index {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--zinc);
+  font-family: var(--technical);
+  font-size: 10px;
+  letter-spacing: var(--track-label);
+}
+
+.team-card h3 {
+  margin: 0 0 6px;
+  color: var(--graphite);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.team-card__role {
+  display: block;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--mist);
+  color: var(--cypress);
+  font-family: var(--technical);
+  font-size: 10px;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.team-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.58;
+}
+
+@media (max-width: 760px) {
+  .about-story__copy p:not(.eyebrow) {
+    font-size: 17.5px;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  .about-story__copy p:not(.eyebrow):first-of-type {
+    font-size: 19.5px;
+    line-height: 1.48;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .team-card__photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  .team-card__photo img {
+    object-position: center 22%;
+  }
+
+  .team-card__body {
+    padding: 22px 20px 26px;
+  }
+
+  .team-card h3 {
+    font-size: 21px;
+  }
+}

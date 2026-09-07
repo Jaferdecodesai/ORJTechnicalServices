@@ -13,6 +13,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { company, serviceCategories } from '../data';
 import { Chatbot } from './Chatbot';
 import { ContactWidgets } from './ContactWidgets';
+import { MobileActionBar } from './MobileActionBar';
 
 const navItems = [
   { to: '/', label: 'Home' },
@@ -71,6 +72,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <span lang="ar" dir="rtl">{company.arabicName}</span>
           <div>
             <a href={`tel:${company.primaryPhoneHref}`}><Phone size={14} />{company.primaryPhone}</a>
+            <a href={`tel:${company.secondaryPhoneHref}`}><Phone size={14} />{company.secondaryPhone}</a>
             <a href={`mailto:${company.email}`}><Mail size={14} />{company.email}</a>
             <span><Clock3 size={14} />24/7</span>
           </div>
@@ -123,9 +125,14 @@ export function Layout({ children }: { children: ReactNode }) {
                   <span>0{index + 1}</span>{item.label}<ArrowUpRight size={18} />
                 </NavLink>
               ))}
+              <div className="mobile-nav__contact">
+                <a href={`tel:${company.primaryPhoneHref}`}><Phone size={17} />{company.primaryPhone}</a>
+                <a href={`tel:${company.secondaryPhoneHref}`}><Phone size={17} />{company.secondaryPhone}</a>
+                <a href={`mailto:${company.email}`}><Mail size={17} />{company.email}</a>
+              </div>
               <div className="mobile-nav__actions">
-                <a className="button button--primary" href={`tel:${company.primaryPhoneHref}`}><Phone size={18} />Call now</a>
-                <a className="button button--outline" href={company.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
+                <a className="button button--signal" href={`tel:${company.primaryPhoneHref}`}><Phone size={18} />Call now</a>
+                <a className="button button--ghost-light" href={company.whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
               </div>
             </nav>
           </motion.div>
@@ -154,6 +161,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <div className="footer-column footer-contact">
               <h2>Talk to us</h2>
               <a href={`tel:${company.primaryPhoneHref}`}><Phone size={17} />{company.primaryPhone}</a>
+              <a href={`tel:${company.secondaryPhoneHref}`}><Phone size={17} />{company.secondaryPhone}</a>
               <a href={`mailto:${company.email}`}><Mail size={17} />{company.email}</a>
               <p><MapPin size={17} />{company.address}</p>
               <a className="footer-wa" href={company.whatsappUrl} target="_blank" rel="noreferrer">Open WhatsApp <ArrowUpRight size={16} /></a>
@@ -168,6 +176,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
       </footer>
       <ContactWidgets />
+      <MobileActionBar />
       <Chatbot />
     </div>
   );

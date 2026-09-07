@@ -1396,6 +1396,7 @@ p {
 }
 
 .contact-map__pin {
+  z-index: 2;
   background: var(--copper);
 }
 
@@ -2219,6 +2220,7 @@ p {
 }
 
 .contact-map__pin {
+  z-index: 2;
   border-radius: 0;
   color: var(--graphite);
 }
@@ -2873,5 +2875,125 @@ body {
 
   .team-card h3 {
     font-size: 21px;
+  }
+}
+
+/* ============================================================================
+   CONTACT MAP — the location panel opens Google Maps
+   ========================================================================= */
+
+.contact-map {
+  position: relative;
+  display: block;
+  min-height: 240px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--mist);
+  border-radius: 0;
+  background: var(--graphite);
+  color: var(--bone);
+  transition: border-color 200ms var(--ease);
+}
+
+.contact-map:hover {
+  border-color: var(--graphite);
+}
+
+.contact-map__shot {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease);
+}
+
+.contact-map:hover .contact-map__shot {
+  transform: scale(1.03);
+}
+
+/* Legibility for the label over any screenshot, without a gradient. */
+.contact-map__label {
+  z-index: 2;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: var(--graphite);
+  border-top: 1px solid var(--rule-dark);
+}
+
+.contact-map__label strong {
+  color: var(--bone);
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.contact-map__label span {
+  color: var(--zinc);
+  font-family: var(--technical);
+  font-size: 10px;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+.contact-map__pin {
+  z-index: 2;
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 0;
+  background: var(--copper);
+  color: var(--graphite);
+}
+
+.contact-map__cta {
+  z-index: 2;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  background: var(--bone);
+  color: var(--graphite);
+  font-family: var(--technical);
+  font-size: 9.5px;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+}
+
+/* Only shows through when no screenshot is present. */
+.contact-map__grid {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(244, 242, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 242, 238, 0.06) 1px, transparent 1px) !important;
+  background-size: 34px 34px;
+}
+
+@media (max-width: 760px) {
+  .contact-map {
+    min-height: 200px;
+  }
+
+  .contact-map__cta {
+  z-index: 2;
+    font-size: 9px;
+    padding: 8px 10px;
   }
 }

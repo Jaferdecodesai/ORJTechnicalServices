@@ -91,11 +91,33 @@ export function ContactPage() {
               <a className="button button--whatsapp" href={whatsappMessage} target="_blank" rel="noreferrer">
                 <MessageCircleMore size={19} />Open WhatsApp
               </a>
-              <div className="contact-map" aria-label="ORJ office location in Deira, Dubai">
+              <a
+                className="contact-map"
+                href={company.mapUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open the ORJ office location in Deira, Dubai on Google Maps"
+              >
+                <img
+                  className="contact-map__shot"
+                  src="/images/contact/office-map.jpg"
+                  alt=""
+                  loading="lazy"
+                  aria-hidden="true"
+                  onError={(event) => {
+                    // Fall back to the plain panel rather than a broken image.
+                    event.currentTarget.style.display = 'none';
+                  }}
+                />
                 <div className="contact-map__grid" aria-hidden="true" />
-                <span className="contact-map__pin"><MapPin size={20} /></span>
-                <div><strong>Twin Tower · Deira</strong><span>12th Floor · Office No. 43</span></div>
-              </div>
+                <div className="contact-map__label">
+                  <strong>Twin Tower · Deira</strong>
+                  <span>12th Floor · Office No. 43</span>
+                </div>
+                <span className="contact-map__cta">
+                  Open in Google Maps <ArrowUpRight size={15} />
+                </span>
+              </a>
             </Reveal>
 
             <Reveal className="contact-form-wrap" delay={0.08}>

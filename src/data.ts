@@ -52,6 +52,7 @@ export const company = {
   license: '1551741',
   established: '2014',
   hours: 'Open 24 hours, 7 days a week',
+  mapUrl: 'https://maps.app.goo.gl/NAo6ZUqevyApTe21A',
   whatsappUrl:
     'https://wa.me/971507682711?text=Hello%20ORJ%20Technical%20Services%2C%20I%20would%20like%20to%20enquire%20about%20',
 };

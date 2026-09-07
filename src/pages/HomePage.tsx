@@ -85,7 +85,7 @@ export function HomePage() {
           </div>
 
           <div className="home-hero__content">
-            <h1>Technical Skilled Manpower, <em>Delivered On Schedule.</em></h1>
+            <h1>Site-Ready Technical Crews, <em>Deployed on Time.</em></h1>
             <div className="hero-body">
               <p className="hero-lead">
                 ORJ supplies fully coordinated, trade-tested technical crews for major construction

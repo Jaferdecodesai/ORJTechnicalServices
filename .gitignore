@@ -7,3 +7,5 @@ data/leads.ndjson
 vite.config.js
 vite.config.d.ts
 .DS_Store
+
+brochure/.build/

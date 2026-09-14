@@ -12,6 +12,7 @@ import {
 import { useSearchParams } from 'react-router-dom';
 import { buildLeadMailto, submitLead, type LeadPayload } from '../api';
 import { allServices, company, serviceCategories } from '../data';
+import { BrochureDownload } from '../components/BrochureDownload';
 import { PageHero, Reveal, SectionHeader } from '../components/Primitives';
 
 type FormState = {
@@ -91,6 +92,7 @@ export function ContactPage() {
               <a className="button button--whatsapp" href={whatsappMessage} target="_blank" rel="noreferrer">
                 <MessageCircleMore size={19} />Open WhatsApp
               </a>
+              <BrochureDownload />
               <a
                 className="contact-map"
                 href={company.mapUrl}

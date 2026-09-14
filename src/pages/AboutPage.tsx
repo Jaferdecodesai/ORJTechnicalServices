@@ -1,5 +1,6 @@
 import { Award, CheckCircle2, Clock3, Crosshair, Eye, Handshake, ShieldCheck, Users } from 'lucide-react';
 import { company } from '../data';
+import { BrochureDownload } from '../components/BrochureDownload';
 import { ContactStrip } from '../components/ContactStrip';
 import { PageHero, Reveal, SectionHeader, SpecHead } from '../components/Primitives';
 
@@ -48,6 +49,7 @@ export function AboutPage() {
             <p>ORJ Technical Services L.L.C. is a Dubai-based technical manpower supplier supporting air conditioning, ventilation, MEP, interior fit-outs and technical maintenance.</p>
             <p>Founded with a commitment to quality and reliability, ORJ brings certified engineers and skilled technicians into one coordinated workforce for technical project requirements.</p>
             <p>We work with developers, facility managers, contractors and private clients, matching the right technical discipline to each scope, schedule and site.</p>
+            <BrochureDownload />
           </Reveal>
           <Reveal className="about-story__identity" delay={0.08}>
             <div className="about-story__rings" aria-hidden="true" />

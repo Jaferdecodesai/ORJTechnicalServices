@@ -3056,3 +3056,98 @@ body {
     font-size: 16px;
   }
 }
+
+/* ============================================================================
+   BROCHURE DOWNLOAD
+   ========================================================================= */
+
+.brochure-download {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 18px 20px;
+  border: 1px solid var(--graphite);
+  background: var(--graphite);
+  color: var(--bone);
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+.brochure-download:hover {
+  background: var(--cypress);
+  border-color: var(--cypress);
+}
+
+.brochure-download__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--rule-dark-strong);
+  color: var(--copper);
+}
+
+.brochure-download__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.brochure-download__copy small,
+.brochure-download__copy > span {
+  font-family: var(--technical);
+  font-size: 9.5px;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--zinc);
+}
+
+.brochure-download__copy strong {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--bone);
+}
+
+.brochure-download__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--copper);
+  color: var(--graphite);
+}
+
+/* In the contact column it sits in the stack of info rows. */
+.contact-details .brochure-download {
+  margin-top: 0;
+}
+
+.about-story__copy .brochure-download {
+  max-width: 520px;
+}
+
+@media (max-width: 760px) {
+  .brochure-download {
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .brochure-download__icon {
+    display: none;
+  }
+
+  .brochure-download__copy strong {
+    font-size: 16px;
+  }
+
+  .brochure-download__copy > span {
+    font-size: 8.5px;
+  }
+}

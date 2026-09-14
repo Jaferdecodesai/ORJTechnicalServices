@@ -95,10 +95,93 @@ const foot = (n, dark = false) => `
 
 const emblem = (variant = '') => asset(`/brand/emblem${variant ? '-' + variant : ''}.svg`);
 
+// Cover drawing layer: MEP / CAD linework over the blueprint grid, in mm.
+// Bone at low opacity so it reads as a drawing sheet without competing with type.
+const cadLayer = (() => {
+  const L = 'rgba(244,242,238,.2)';
+  const M = 'rgba(244,242,238,.1)';
+  const F = 'rgba(244,242,238,.055)';
+  const T = 'rgba(244,242,238,.3)';
+  const txt = (x, y, t, a = 'start', size = 2.1) =>
+    `<text x="${x}" y="${y}" fill="${T}" font-size="${size}" text-anchor="${a}" font-family="Geist Mono, monospace" letter-spacing=".35">${t}</text>`;
+  const bubble = (x, y, label) =>
+    `<circle cx="${x}" cy="${y}" r="3.2" fill="none" stroke="${L}" stroke-width=".3"/>${txt(x, y + 0.8, label, 'middle', 2.4)}`;
+  const diffuser = (x, y) =>
+    `<line x1="${x}" y1="94" x2="${x}" y2="100" stroke="${L}" stroke-width=".3"/>
+     <rect x="${x - 3.5}" y="100" width="7" height="7" fill="none" stroke="${L}" stroke-width=".3"/>
+     <path d="M${x - 3.5} 100 L${x + 3.5} 107 M${x + 3.5} 100 L${x - 3.5} 107" stroke="${M}" stroke-width=".25"/>`;
+  const lamp = (x, y) =>
+    `<circle cx="${x}" cy="${y}" r="2.2" fill="none" stroke="${L}" stroke-width=".28"/>
+     <path d="M${x - 1.55} ${y - 1.55} L${x + 1.55} ${y + 1.55} M${x + 1.55} ${y - 1.55} L${x - 1.55} ${y + 1.55}" stroke="${L}" stroke-width=".25"/>`;
+  const arrow = (x, y, dir) => {
+    const d = dir === 'left' ? `M${x} ${y} l2.2 -1.2 v2.4 z` : dir === 'right' ? `M${x} ${y} l-2.2 -1.2 v2.4 z` : `M${x} ${y} l-1.2 -2.2 h2.4 z`;
+    return `<path d="${d}" fill="${L}"/>`;
+  };
+
+  return `<svg class="cad" viewBox="0 0 210 297" preserveAspectRatio="none" aria-hidden="true">
+  <defs><clipPath id="above-spec"><rect x="0" y="0" width="210" height="248"/></clipPath></defs>
+
+  <!-- structural grid axes -->
+  ${[36, 72, 108, 144, 180].map((x, i) => `<line x1="${x}" y1="43.2" x2="${x}" y2="247" stroke="${F}" stroke-width=".25" stroke-dasharray="3 1.5 .6 1.5"/>${bubble(x, 40, i + 1)}`).join('')}
+  ${[72, 108, 144, 180].map((y, i) => `<line x1="15" y1="${y}" x2="198.8" y2="${y}" stroke="${F}" stroke-width=".25" stroke-dasharray="3 1.5 .6 1.5"/>${bubble(202, y, 'ABCD'[i])}`).join('')}
+
+  <!-- drawing reference -->
+  ${txt(195, 50.5, 'DWG ORJ-M-001 · REV 00 · 1:100', 'end', 2)}
+  <circle cx="186" cy="62" r="5" fill="none" stroke="${L}" stroke-width=".3"/>
+  <line x1="181" y1="62" x2="191" y2="62" stroke="${L}" stroke-width=".3"/>
+  <line x1="168" y1="62" x2="181" y2="62" stroke="${M}" stroke-width=".3"/>
+  <path d="M168 62 l2.4 -1.3 v2.6 z" fill="${L}"/>
+  ${txt(186, 60.6, 'A', 'middle', 2.5)}${txt(186, 65.7, '04', 'middle', 2.1)}
+
+  <!-- HVAC: supply air duct, turning vane, diffusers -->
+  <path d="M199 86 H150 V132 M199 94 H158 V132 M150 132 H158" fill="none" stroke="${L}" stroke-width=".35"/>
+  <line x1="150" y1="86" x2="158" y2="94" stroke="${M}" stroke-width=".3"/>
+  <path d="M150 120 L158 124 M150 124 L158 120" stroke="${M}" stroke-width=".25"/>
+  ${arrow(180, 90, 'left')}${arrow(154, 112, 'down')}
+  ${diffuser(172, 0)}${diffuser(190, 0)}
+  ${txt(160, 83.6, 'SA DUCT 600×300')}
+  ${txt(172, 111.5, 'SAD-01', 'middle', 1.8)}${txt(190, 111.5, 'SAD-02', 'middle', 1.8)}
+
+  <!-- Electrical: lighting conduit to distribution board -->
+  <path d="M199 150 H170 V170" fill="none" stroke="${L}" stroke-width=".3" stroke-dasharray="1.6 1.1"/>
+  ${lamp(192, 150)}${lamp(180, 150)}
+  <rect x="165" y="170" width="10" height="6" fill="none" stroke="${L}" stroke-width=".32"/>
+  <line x1="165" y1="176" x2="175" y2="170" stroke="${M}" stroke-width=".25"/>
+  ${txt(177, 174.4, 'DB-01')}
+
+  <!-- Plumbing / chilled water: supply and return, isolation valve, pump -->
+  <path d="M15 165 H88 V205 H126" fill="none" stroke="${L}" stroke-width=".35"/>
+  <path d="M15 171 H82 V211 H126" fill="none" stroke="${M}" stroke-width=".35"/>
+  <path d="M37 162 V168 L40 165 Z M43 162 V168 L40 165 Z" fill="none" stroke="${L}" stroke-width=".3"/>
+  <circle cx="60" cy="171" r="3.6" fill="none" stroke="${L}" stroke-width=".3"/>
+  <path d="M58.2 173 L60 169 L61.8 173 Z" fill="none" stroke="${L}" stroke-width=".25"/>
+  ${arrow(68, 165, 'right')}${arrow(108, 205, 'right')}${arrow(104, 211, 'left')}
+  ${txt(47, 161.4, 'CHWS / CHWR  Ø80')}
+  ${txt(40, 159.6, 'IV', 'middle', 1.8)}${txt(60, 179, 'P-01', 'middle', 1.8)}
+
+  <!-- Construction circle around the emblem, as in the guideline drawing -->
+  <g clip-path="url(#above-spec)">
+    <circle cx="164" cy="214" r="41" fill="none" stroke="${M}" stroke-width=".3" stroke-dasharray="2 1.4"/>
+    <path d="M123 214 H205 M164 173 V255" stroke="${F}" stroke-width=".25"/>
+  </g>
+  <line x1="135" y1="185" x2="129" y2="179" stroke="${M}" stroke-width=".25"/>
+  ${txt(128, 178, 'Ø 82', 'end', 1.9)}
+
+  <!-- Dimension string above the specification strip -->
+  <path d="M15 232 V240 M120 232 V240" stroke="${M}" stroke-width=".25"/>
+  <line x1="15" y1="236" x2="120" y2="236" stroke="${L}" stroke-width=".3"/>
+  <path d="M13.8 237.2 L16.2 234.8 M118.8 237.2 L121.2 234.8" stroke="${L}" stroke-width=".35"/>
+  ${txt(67.5, 234.4, '18 000', 'middle', 2.1)}
+  <path d="M128 236 l2.2 -3 h-4.4 z" fill="none" stroke="${L}" stroke-width=".28"/>
+  ${txt(132, 235.2, '+0.00 FFL', 'start', 1.9)}
+</svg>`;
+})();
+
 // --- Pages ------------------------------------------------------------------
 const cover = `
 <section class="page page--graphite cover">
   <div class="rules"></div>
+  ${cadLayer}
   <div class="cover__top">
     <div class="lockup lockup--dark">
       <img src="${emblem('bone')}" alt="">
@@ -113,7 +196,7 @@ const cover = `
     <p class="cover__lead">ORJ supplies fully coordinated, trade-tested technical crews for major construction and fit-out projects across the UAE. From MEP and HVAC to ELV and automation, we deploy specialists who execute from day one.</p>
   </div>
 
-  <img class="cover__emblem" src="${emblem('bone')}" alt="">
+  <img class="cover__emblem" src="${emblem('bone-copper')}" alt="ORJ emblem">
 
   <dl class="cover__spec">
     <div><dt>Disciplines</dt><dd class="accent">${pad(serviceCategories.length)}</dd></div>

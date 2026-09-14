@@ -11,13 +11,6 @@ const team = [
     principle:
       'The key decision-maker, staying visible from the first site discussion through scope confirmation and handover.',
   },
-  {
-    name: 'Mohammad Ali',
-    role: 'Chief Draughtsman',
-    photo: '/images/team/mohammad-ali.jpg',
-    principle:
-      'Turns the site survey into drawings the crew can actually build from, settling dimensions, routes and sequence before the first tool is lifted.',
-  },
 ];
 
 const values = [
@@ -73,15 +66,15 @@ export function AboutPage() {
       </section>
       <section className="section team-section">
         <div className="shell">
-          <SpecHead id="04 — The team" meta="Accountable people, named" />
+          <SpecHead id="04 — The team" meta="Accountable, by name" />
           <Reveal>
             <SectionHeader
               eyebrow="Behind ORJ"
-              title="The people accountable for your job."
-              body="Two names you deal with directly, from the first site discussion through to handover."
+              title="The person accountable for your job."
+              body="The name you deal with directly, from the first site discussion through to handover."
             />
           </Reveal>
-          <div className="team-grid">
+          <div className={`team-grid${team.length === 1 ? ' team-grid--single' : ''}`}>
             {team.map((member, index) => (
               <Reveal key={member.name} className="team-card" delay={index * 0.06}>
                 <div className="team-card__photo">

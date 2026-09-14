@@ -2997,3 +2997,62 @@ body {
     padding: 8px 10px;
   }
 }
+
+/* A single profile sits as one wide card rather than half of an empty pair. */
+.team-grid--single {
+  grid-template-columns: 1fr;
+  max-width: 880px;
+}
+
+.team-grid--single .team-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.team-grid--single .team-card__photo {
+  aspect-ratio: auto;
+  min-height: 420px;
+  border-bottom: 0;
+  border-right: 1px solid var(--mist);
+}
+
+.team-grid--single .team-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+}
+
+.team-grid--single .team-card h3 {
+  font-size: 32px;
+}
+
+.team-grid--single .team-card p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .team-grid--single .team-card {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid--single .team-card__photo {
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+    border-right: 0;
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .team-grid--single .team-card__body {
+    padding: 22px 20px 26px;
+  }
+
+  .team-grid--single .team-card h3 {
+    font-size: 24px;
+  }
+
+  .team-grid--single .team-card p {
+    font-size: 16px;
+  }
+}
